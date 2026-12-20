@@ -4,8 +4,10 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 use Tirian\App;
 
-// shared by public/index.php and harmony
+use Tirian\Plugins\Deploy\Deploy;
+
 $app = new App();
+$app->Enable(Deploy::class);
 
 // every file in app/docs is a page, rendered by app/views/*document.php
 $app->ContentView("app/docs", "*document", "/docs/");

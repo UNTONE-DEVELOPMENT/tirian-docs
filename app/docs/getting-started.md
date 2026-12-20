@@ -70,6 +70,8 @@ While you're changing the framework itself, link a site to your local checkout:
 
 `framework:link` swaps `vendor/tirian/framework` for a symlink to the checkout. `composer.json` and `composer.lock` don't change, so deploys still install the released version. `framework:unlink` removes the link and runs `composer install` to put the locked version back.
 
+To move a site onto a new framework release, push the framework's tag, then run `./harmony framework:update` in the site. It finds the newest tag, points `composer.json` and `composer.lock` at it, and keeps the link if there is one. Commit those two files and deploy as usual.
+
 While linked, `./harmony` and `./harmony dev` say which checkout they're using. If the checkout needs a composer package the site doesn't have yet, `framework:link` tells you which.
 
 ## Next

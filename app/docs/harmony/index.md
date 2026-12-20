@@ -58,7 +58,7 @@ See [Tasks and cron](tasks.md).
 
 | Command | What it does |
 | --- | --- |
-| `deploy [tag] [--artifact [file]]` | Deploys a tag, or pulls. See [Deploy](../plugins/deploy.md). |
+| `deploy [tag]` | Deploys the newest tag, or the one given. See [Deploy](../plugins/deploy.md). |
 | `deploy:log [lines]` | Shows the end of the deploy log. |
 | `down [seconds]` | Turns [maintenance mode](maintenance.md) on. |
 | `up` | Turns it off. |
@@ -76,6 +76,7 @@ See [Tasks and cron](tasks.md).
 | --- | --- |
 | `framework:link [path]` | Uses a local framework checkout instead of the installed one. Defaults to `../tirian-framework`. See [Working on the framework](../getting-started.md#working-on-the-framework). |
 | `framework:unlink` | Goes back to the version in `composer.lock`. |
+| `framework:update` | Updates to the newest framework tag. A link stays in place. |
 
 `new` and `init` also work outside a site: from a framework checkout (`./tirian-framework/harmony new ./site`) or through composer (`vendor/bin/harmony new ./site`). Everything else needs a site.
 

@@ -3,34 +3,35 @@ title: Deploy
 order: 3
 ---
 
-Deploys are run by the server itself: it checks out a git tag, installs, puts the built frontend in place and migrates. You can run one by hand with Harmony, or let the Deploy plugin start one when a tag is pushed to GitHub.
-
-## By hand
-
-On the server, in the site's checkout:
+Deploys are run by the server itself, and only when you start one. SSH in and, in the site's checkout:
 
 ```bash
-./harmony deploy v1.4.0
+./harmony deploy
+```
+
+That deploys the newest tag. Tags are compared as versions, so `0.10.0` counts as newer than `0.9.0`. To deploy a specific one, for example to roll back, give it:
+
+```bash
+./harmony deploy 0.9.0
 ```
 
 A deploy runs these steps, writing each one to `storage/deploy.log`:
 
 1. `git fetch --tags --force`
-2. `git checkout --force <tag>`, or `git pull --ff-only` when no tag is given
+2. `git checkout --force <tag>`, or `git pull --ff-only` when the repository has no tags
 3. `git submodule update --init --recursive`, if there are submodules
 4. `composer install --no-dev --optimize-autoloader`
-5. the frontend: unpack a built artifact, or build it on the server
+5. the frontend: downloaded from GitHub Actions with the Deploy plugin on, otherwise built on the server
 6. migrations, see below
 7. each command in `after_deploy` from `tirian.json`
 
 | Option | What it does |
 | --- | --- |
-| `deploy` | Pulls the current branch instead of a tag. |
+| `deploy` | Deploys the newest tag. |
 | `deploy <tag>` | Deploys that tag. |
-| `deploy <tag> --artifact` | Uses the frontend built by GitHub Actions for the tag's commit. Needs the plugin. |
 | `deploy <tag> --artifact <file>` | Uses a frontend build you already have. |
 
-Without `--artifact` the frontend is built on the server with `npm ci` (or `npm install`) and a Vite build.
+Without the Deploy plugin the frontend is built on the server with `npm ci` (or `npm install`) and a Vite build, so the server needs Node.
 
 Read the log with `./harmony deploy:log`, or `./harmony deploy:log 200` for more lines.
 
@@ -44,16 +45,13 @@ A failed step stops the deploy and is logged with its output. If it failed durin
 
 Only one deploy runs at a time. If another is started meanwhile, it's queued and runs right after. Only the newest queued one is kept.
 
-## From GitHub
+## The Deploy plugin
 
-With the plugin on, pushing a tag deploys it:
+With the plugin on, the frontend is built by GitHub Actions instead of on the server, and the server never needs Node:
 
 1. You push a tag.
 2. GitHub Actions runs `.github/workflows/deploy.yml`, which builds the frontend and uploads it as an artifact called `app-bundle`.
-3. GitHub sends a webhook to the site, which starts `harmony deploy <tag> --artifact` in the background.
-4. The deploy waits for that workflow run to finish, downloads the artifact and deploys with it.
-
-The frontend never has to be built on the server.
+3. When you run `./harmony deploy`, it finds that tag's workflow run, waits for it if it's still going, downloads the artifact and deploys with it.
 
 ```php
 $app->Enable(Deploy::class);
@@ -72,7 +70,6 @@ $app->Enable(Deploy::class);
 
 ```bash
 DEPLOY_GITHUB_TOKEN=
-DEPLOY_WEBHOOK_SECRET=
 ```
 
 | Setting | Where | Default | What it's for |
@@ -81,22 +78,23 @@ DEPLOY_WEBHOOK_SECRET=
 | `repository` | `tirian.json` | | The repository name. Required. |
 | `waitSeconds` | `tirian.json` | `15` | How often to check whether the workflow run is done. |
 | `timeoutSeconds` | `tirian.json` | `1800` | How long to wait for the workflow run before giving up. |
+| `webhook` | `tirian.json` | `false` | Deploy automatically when a tag is pushed, see below. |
 | `DEPLOY_GITHUB_TOKEN` | `.env` | | A token that can read the repository's actions and artifacts. Required. |
-| `DEPLOY_WEBHOOK_SECRET` | `.env` | | The webhook's secret. Required. |
+| `DEPLOY_WEBHOOK_SECRET` | `.env` | | The webhook's secret. Required when `webhook` is on. |
 | `DEPLOY_GITHUB_API` | `.env` | `https://api.github.com` | For GitHub Enterprise. |
 
-### Setting up the webhook
+The workflow comes with every new site. It needs to upload an artifact named `app-bundle` holding `app.tar.gz`, which is what `harmony build --artifact` writes.
 
-In the repository's settings, add a webhook:
+### Deploying on push
+
+Off by default. With `"webhook": true`, GitHub can start a deploy itself whenever a tag is pushed. In the repository's settings, add a webhook:
 
 - Payload url: your `URL` plus `/api/deploy/webhook`
 - Content type: `application/json`
 - Secret: the same value as `DEPLOY_WEBHOOK_SECRET`
 - Events: just the push event
 
-Requests with a wrong signature are refused. Pushes to branches, and deleted tags, are ignored. The webhook works even while the site is in maintenance mode.
-
-The workflow comes with every new site. It needs to upload an artifact named `app-bundle` holding `app.tar.gz`, which is what `harmony build --artifact` writes.
+GitHub signs each request with the secret, and requests with a wrong signature are refused. Pushes to branches, and deleted tags, are ignored. The webhook works even while the site is in maintenance mode.
 
 ## The build
 

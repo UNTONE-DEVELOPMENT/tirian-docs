@@ -2,5 +2,11 @@
     "name": "docs",
     "frontend": {
         "react": false
+    },
+    "plugins": {
+        "deploy": {
+            "repositoryOwner": "UNTONE-DEVELOPMENT",
+            "repository": "tirian-docs"
+        }
     }
 }
