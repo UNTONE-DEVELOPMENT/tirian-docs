@@ -74,7 +74,7 @@ Framework and plugin tables are left out of the comparison, so they never end up
 ./harmony db:migrate
 ```
 
-Runs every pending migration, then syncs [database views](/database/views). With `--target=<version>` it stops at that migration, with `--dry-run` it only prints what it would do.
+Runs every pending migration, then syncs [database views](views.md). With `--target=<version>` it stops at that migration, with `--dry-run` it only prints what it would do.
 
 With `DEV=true`, `db:migrate` also refreshes `schema.php` after running, as long as the database had no changes outside migrations beforehand. If it did, the snapshot is left alone and you're told to run `db:generate` first, so nothing you changed by hand gets lost. Outside dev the snapshot is never touched, so a deploy can't leave the server with a changed file.
 
@@ -89,7 +89,7 @@ With `DEV=true`, `db:migrate` also refreshes `schema.php` after running, as long
 
 ## Running a task from a migration
 
-If a migration's class extends `Tirian\Database\Migration` instead of Phinx's `AbstractMigration`, it can run a [task](/harmony/tasks) inline, for things like filling a new column from old data:
+If a migration's class extends `Tirian\Database\Migration` instead of Phinx's `AbstractMigration`, it can run a [task](../harmony/tasks.md) inline, for things like filling a new column from old data:
 
 ```php
 <?php

@@ -69,7 +69,7 @@ Connection::execSelectStream("SELECT * FROM Logs", "", [], function ($row) {
 
 ## Caching
 
-With the [Memcache plugin](/plugins/memcache) on, selects can be cached by passing a key and a length in seconds:
+With the [Memcache plugin](../plugins/memcache.md) on, selects can be cached by passing a key and a length in seconds:
 
 ```php
 $top = Connection::execSelect("SELECT * FROM Scores ORDER BY Score DESC LIMIT ?", "i", [10], "top_scores", 60);
@@ -79,9 +79,9 @@ The parameter values are part of the cache key, so the same query with different
 
 ## Timings
 
-In dev every query shows up in the [debug panel](/frontend/ui#debug-panel) with how long it took and the SQL.
+In dev every query shows up in the [debug panel](../frontend/ui.md#debug-panel) with how long it took and the SQL.
 
 ## Next
 
-- [Migrations](/database/migrations) for changing the schema.
-- [Database views](/database/views) for views defined in code.
+- [Migrations](migrations.md) for changing the schema.
+- [Database views](views.md) for views defined in code.

@@ -52,7 +52,7 @@ Run `./harmony routes` to see the keys on every route. Since it loads every bloc
 | `rateLimit` | count, seconds, bucket (optional) | Allows `count` requests per IP every `seconds`, then sends a 429 with `Retry-After`. The bucket defaults to the route, so give two routes the same bucket name to share a limit. |
 | `cache` | seconds | Sends `Cache-Control: public, max-age=...` and `Expires`. |
 
-The [Session plugin](/plugins/session) adds these:
+The [Session plugin](../plugins/session.md) adds these:
 
 | Key | Arguments | What it does |
 | --- | --- | --- |
@@ -74,8 +74,8 @@ If two extensions end up needing to run before each other, you get an error nami
 ## Where blocks apply
 
 - Views and api files: the block at the top of the file.
-- [Content views](/routing/content-views): the block in the wrapper view applies to every page it renders. The docs site puts `cache 60` in `*document.php`, so every page is cached.
-- [Data controllers](/routing/api): there's no file header, so the same keys go in the `route` argument of the attribute, e.g. `route: ["requireLogin", "rateLimit" => [30, 60]]`.
+- [Content views](content-views.md): the block in the wrapper view applies to every page it renders. The docs site puts `cache 60` in `*document.php`, so every page is cached.
+- [Data controllers](api.md): there's no file header, so the same keys go in the `route` argument of the attribute, e.g. `route: ["requireLogin", "rateLimit" => [30, 60]]`.
 
 ## Writing your own
 

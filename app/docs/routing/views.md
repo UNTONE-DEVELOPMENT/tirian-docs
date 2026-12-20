@@ -19,7 +19,7 @@ Embed::SetTitle("About");
 <p>Some text.</p>
 ```
 
-A view can also start with a `<$route ... $>` header for things like login checks and rate limits that have to happen before it runs. See [Route blocks](/routing/route-blocks).
+A view can also start with a `<$route ... $>` header for things like login checks and rate limits that have to happen before it runs. See [Route blocks](route-blocks.md).
 
 Views run in their own scope, so variables don't leak between a view and its layout. Use `e()` to escape anything you echo, it's a short `htmlspecialchars`.
 

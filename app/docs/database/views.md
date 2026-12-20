@@ -35,7 +35,7 @@ That creates `DYN_NoteCounts`. Every view is named `DYN_` plus its class name, s
 $counts = Connection::execSimpleSelect("SELECT * FROM DYN_NoteCounts");
 ```
 
-These are database views, not page [views](/routing/views). The folder is `src/Views/`, the page ones are in `app/views/`.
+These are database views, not page [views](../routing/views.md). The folder is `src/Views/`, the page ones are in `app/views/`.
 
 ## Views that use other views
 

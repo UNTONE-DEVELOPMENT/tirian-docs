@@ -8,13 +8,13 @@ There's no route table to write. Tirian builds the routes from the files in your
 
 | Source | Method | Example file | Route |
 | --- | --- | --- | --- |
-| [Views](/routing/views) | GET, HEAD | `app/views/about.php` | `/about` |
-| [Api files](/routing/api) | POST | `app/api/notes/add.php` | `/api/notes/add` |
-| [Data controllers](/routing/api) | from the attribute | `src/DataControllers/Notes.php` | `/api/notes/...` |
-| [Content views](/routing/content-views) | GET, HEAD | `app/docs/intro.md` | `/intro` |
+| [Views](views.md) | GET, HEAD | `app/views/about.php` | `/about` |
+| [Api files](api.md) | POST | `app/api/notes/add.php` | `/api/notes/add` |
+| [Data controllers](api.md) | from the attribute | `src/DataControllers/Notes.php` | `/api/notes/...` |
+| [Content views](content-views.md) | GET, HEAD | `app/docs/intro.md` | `/intro` |
 | Plugins | any | added in code | e.g. the deploy webhook |
 
-Run `./harmony routes` to list every route with its method, type, file and [route block](/routing/route-blocks) keys.
+Run `./harmony routes` to list every route with its method, type, file and [route block](route-blocks.md) keys.
 
 ## File names
 

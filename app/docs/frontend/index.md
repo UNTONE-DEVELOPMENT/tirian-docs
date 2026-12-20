@@ -102,14 +102,14 @@ Change the look through the variables in `vars.css`:
 | Import | What's in it |
 | --- | --- |
 | `tirian` | `D2` and the request functions. |
-| `tirian/requests` | [Requests](/frontend/requests) on their own. |
-| `tirian/ui` | [Toasts, overlays, modals, loaders and the debug panel](/frontend/ui). |
+| `tirian/requests` | [Requests](requests.md) on their own. |
+| `tirian/ui` | [Toasts, overlays, modals, loaders and the debug panel](ui.md). |
 | `tirian/utils` | Small helpers, see [below](#utilities). |
-| `tirian/react` | [React islands](/frontend/react-islands). |
+| `tirian/react` | [React islands](react-islands.md). |
 | `tirian/vite` | The Vite config. |
 | `tirian/css/*` | The stylesheets. |
 
-[D2](/frontend/d2) is the DOM helper for building elements in JS.
+[D2](d2.md) is the DOM helper for building elements in JS.
 
 ## Utilities
 

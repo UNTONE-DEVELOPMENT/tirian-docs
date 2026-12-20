@@ -3,7 +3,7 @@ title: Requests
 order: 2
 ---
 
-The request functions talk to your [api routes](/routing/api). They send JSON, add the CSRF token, unpack the response, and deal with errors so each call site doesn't have to.
+The request functions talk to your [api routes](../routing/api.md). They send JSON, add the CSRF token, unpack the response, and deal with errors so each call site doesn't have to.
 
 ```js
 import { DoRequest } from "tirian";
@@ -31,7 +31,7 @@ if (response.success === true) {
 
 So in practice you check `success === true` and leave the rest alone.
 
-- **Packed lists.** [Packed responses](/routing/api#packed-responses) are unpacked back into normal arrays of objects.
+- **Packed lists.** [Packed responses](../routing/api.md#packed-responses) are unpacked back into normal arrays of objects.
 - **Non-JSON answers** are returned as a string.
 
 ## Functions

@@ -121,9 +121,9 @@ The framework's database keys work like this: the older `DATABASE_HOSTNAME`, `DA
 | `name` | The project name. |
 | `frontend.react` | Turns on the React Vite plugin. Set by `harmony new --react`. |
 | `dev.port` | Port for `harmony dev`, 8900 by default. |
-| `plugins.<name>` | Settings for a plugin. Options passed to `$app->Enable()` win over these. See [Plugins](/plugins). |
-| `database.softDelete` | Tables that get soft delete views. See [Database views](/database/views). |
-| `artifact` | Extra paths to pack into the deploy build, next to `public/dist`. See [Deploy](/plugins/deploy). |
-| `after_deploy` | Shell commands to run at the end of a deploy. See [Deploy](/plugins/deploy). |
+| `plugins.<name>` | Settings for a plugin. Options passed to `$app->Enable()` win over these. See [Plugins](plugins/index.md). |
+| `database.softDelete` | Tables that get soft delete views. See [Database views](database/views.md). |
+| `artifact` | Extra paths to pack into the deploy build, next to `public/dist`. See [Deploy](plugins/deploy.md). |
+| `after_deploy` | Shell commands to run at the end of a deploy. See [Deploy](plugins/deploy.md). |
 
 Read your own values with `Tirian\Config\Project::Json("some.dotted.path", $default)`.

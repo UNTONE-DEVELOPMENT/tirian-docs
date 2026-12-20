@@ -5,7 +5,7 @@ order: 4
 
 The Memcache plugin gives the rest of Tirian somewhere fast to keep things between requests. With it on:
 
-- `execSelect` and `execSimpleSelect` can cache their results. See [caching](/database#caching).
+- `execSelect` and `execSimpleSelect` can cache their results. See [caching](../database/index.md#caching).
 - `rateLimit` counts in memcache instead of in files, so limits hold across several servers and are faster.
 
 ```php

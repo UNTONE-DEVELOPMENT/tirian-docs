@@ -51,7 +51,7 @@ Subfolders become dots in the name. Use them to group tasks, like one off jobs i
 ./harmony task Single.SplitNames
 ```
 
-From a migration whose class extends `Tirian\Database\Migration`, `$this->Task("Single.SplitNames")` runs it inline. See [Migrations](/database/migrations#running-a-task-from-a-migration).
+From a migration whose class extends `Tirian\Database\Migration`, `$this->Task("Single.SplitNames")` runs it inline. See [Migrations](../database/migrations.md#running-a-task-from-a-migration).
 
 ## Scheduling
 

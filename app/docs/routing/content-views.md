@@ -21,7 +21,7 @@ $app->ContentView("app/docs", "*document", "/");
 | view | The wrapper view that renders each page. Name it with a `*` so it isn't a route of its own. |
 | prefix | Where the pages go. `"/blog"` puts `app/posts/hello.md` at `/blog/hello`. |
 
-You can mount more than one folder. Files are routed like [views](/routing): the extension is dropped, folders become slashes and `index` is its folder.
+You can mount more than one folder. Files are routed like [views](index.md): the extension is dropped, folders become slashes and `index` is its folder.
 
 | File in `app/docs` | Route |
 | --- | --- |

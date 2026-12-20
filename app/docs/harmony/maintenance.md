@@ -11,7 +11,7 @@ Maintenance mode takes the site offline for everyone: pages get a "down for main
 ./harmony up          # off
 ```
 
-Deploys turn it on by themselves while migrations run. See [Deploy](/plugins/deploy#migrations-during-a-deploy).
+Deploys turn it on by themselves while migrations run. See [Deploy](../plugins/deploy.md#migrations-during-a-deploy).
 
 ## The page
 

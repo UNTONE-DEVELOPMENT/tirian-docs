@@ -11,13 +11,9 @@ class Nav
     {
         $sections = [];
         foreach (Content::Pages() as $page) {
-            $parts = explode("/", trim($page["path"], "/"));
-            $isIndex = str_starts_with(basename($page["file"]), "index.");
-
-            $key = "";
-            if (count($parts) > 1 || ($isIndex && $parts[0] != "")) {
-                $key = $parts[0];
-            }
+            // grouped by the top folder inside app/docs, whatever url prefix the docs live under
+            $key = explode("/", $page["folder"])[0];
+            $isIndex = $page["index"] && $page["folder"] == $key;
 
             if (!isset($sections[$key])) {
                 $sections[$key] = [

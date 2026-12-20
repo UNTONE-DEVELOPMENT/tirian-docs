@@ -10,7 +10,7 @@ There are two ways to write api endpoints. Both live under `/api` and both answe
 | Where | `app/api/` | `src/DataControllers/` |
 | One route is | a file | a method |
 | Method | always POST | set per method |
-| Route keys | a [route block](/routing/route-blocks) at the top | the attribute's `route` argument |
+| Route keys | a [route block](route-blocks.md) at the top | the attribute's `route` argument |
 | Good for | one off endpoints | a group of endpoints around one thing |
 
 ## The response shape
@@ -32,7 +32,7 @@ Every api route answers with this:
 | `-1` | Something broke on the server. |
 | `-2` | A message meant to be shown to the user, like a validation error. |
 
-The frontend [request helper](/frontend/requests) knows these and handles `-1` and `-2` for you.
+The frontend [request helper](../frontend/requests.md) knows these and handles `-1` and `-2` for you.
 
 ## Returning things
 
@@ -77,7 +77,7 @@ Throwing a `ViewStop` still works as it does in views, e.g. `throw ViewStop::Mes
 
 ## Api files
 
-A file in `app/api/` is a POST route under `/api`, named the same way as [views](/routing): `app/api/notes/add.php` is `POST /api/notes/add`.
+A file in `app/api/` is a POST route under `/api`, named the same way as [views](index.md): `app/api/notes/add.php` is `POST /api/notes/add`.
 
 ```php
 // app/api/echo.php

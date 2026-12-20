@@ -11,12 +11,12 @@ The rule everything follows: **as little code in the app as possible, as much ex
 
 ## What's in it
 
-- **Routing** from files: `app/views/about.php` is `/about`, `app/api/notes/add.php` is `POST /api/notes/add`. See [Routing](/routing).
-- **Route blocks**, a small header at the top of a file for things like rate limits and login checks. See [Route blocks](/routing/route-blocks).
-- **Plugins** that ship with the framework and are switched on in code: Session, OAuth login, Deploy and Memcache. See [Plugins](/plugins).
-- **Database** helpers with raw SQL, Phinx migrations and database views. See [Database](/database).
-- **Harmony**, the command line tool for the dev server, migrations, tasks and deploys. See [Harmony](/harmony).
-- **A frontend package** (`tirian` on the npm side) with a Vite setup, the D2 DOM helper, a request helper, toasts, overlays and React islands. See [Frontend](/frontend).
+- **Routing** from files: `app/views/about.php` is `/about`, `app/api/notes/add.php` is `POST /api/notes/add`. See [Routing](routing/index.md).
+- **Route blocks**, a small header at the top of a file for things like rate limits and login checks. See [Route blocks](routing/route-blocks.md).
+- **Plugins** that ship with the framework and are switched on in code: Session, OAuth login, Deploy and Memcache. See [Plugins](plugins/index.md).
+- **Database** helpers with raw SQL, Phinx migrations and database views. See [Database](database/index.md).
+- **Harmony**, the command line tool for the dev server, migrations, tasks and deploys. See [Harmony](harmony/index.md).
+- **A frontend package** (`tirian` on the npm side) with a Vite setup, the D2 DOM helper, a request helper, toasts, overlays and React islands. See [Frontend](frontend/index.md).
 
 ## How it's split up
 
@@ -53,6 +53,6 @@ View::Layout("base");
 <h1>Hello</h1>
 ```
 
-`public/index.php` and `harmony` both require `app/boot.php`, so the web and the command line set the app up the same way. [Getting started](/getting-started) makes all of this for you.
+`public/index.php` and `harmony` both require `app/boot.php`, so the web and the command line set the app up the same way. [Getting started](getting-started.md) makes all of this for you.
 
-> These docs are themselves a Tirian site. Every page is a markdown file in `app/docs`, served through a [content view](/routing/content-views).
+> These docs are themselves a Tirian site. Every page is a markdown file in `app/docs`, served through a [content view](routing/content-views.md).

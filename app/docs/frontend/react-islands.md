@@ -43,7 +43,7 @@ From a view:
 <?php View::ReactIsland("NoteEditor", ["id" => $note["ID"], "body" => $note["Body"]]); ?>
 ```
 
-From JS with [D2](/frontend/d2):
+From JS with [D2](d2.md):
 
 ```js
 D2.ReactIsland("NoteEditor", { id: 5, body: "hello" });

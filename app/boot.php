@@ -8,6 +8,6 @@ use Tirian\App;
 $app = new App();
 
 // every file in app/docs is a page, rendered by app/views/*document.php
-$app->ContentView("app/docs", "*document", "/");
+$app->ContentView("app/docs", "*document", "/docs/");
 
 return $app;

@@ -13,7 +13,7 @@ $app->Enable(OauthLogin::class, [
 ]);
 ```
 
-It needs the [Session](/plugins/session) plugin, enabled before it.
+It needs the [Session](session.md) plugin, enabled before it.
 
 ## Options
 
@@ -38,7 +38,7 @@ OAUTH_UNTONE_URL=https://untone.org
 | `OAUTH_CLIENT_SECRET` | The OAuth client secret. Required. |
 | `OAUTH_UNTONE_URL` | Base url of UNTONE ID. Required when the provider is `untone`. |
 
-`URL` has to be set too: the redirect uri is `URL` plus `/oauth`, so register exactly that with the provider. The older `CLIENT_ID`, `CLIENT_SECRET` and `UNTONE_ID` names still work, see [renamed keys](/configuration#renamed-keys).
+`URL` has to be set too: the redirect uri is `URL` plus `/oauth`, so register exactly that with the provider. The older `CLIENT_ID`, `CLIENT_SECRET` and `UNTONE_ID` names still work, see [renamed keys](../configuration.md#renamed-keys).
 
 ## Routes
 

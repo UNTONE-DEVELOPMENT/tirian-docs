@@ -16,14 +16,14 @@ cd my-site
 ./harmony dev
 ```
 
-`new` makes the folder, fills it with the scaffold, then runs `composer install` and `npm install` in `frontend/`. A site made this way points at your framework checkout through a composer path repository, so edits to the framework show up in the site straight away.
+`new` makes the folder, fills it with the scaffold, then runs `composer install` and `npm install` in `frontend/`. The site's `composer.json` always requires a released version of `tirian/framework` from GitHub. A site made from a framework checkout then gets [linked](#working-on-the-framework) to that checkout, so edits to the framework show up in the site straight away.
 
-If the framework is installed through composer instead, `vendor/bin/harmony new <folder>` does the same thing and requires `tirian/framework` from packagist.
+If the framework is installed through composer instead, `vendor/bin/harmony new <folder>` does the same thing without linking.
 
 | Option | What it does |
 | --- | --- |
 | `--react` | Adds React, ReactDOM and the Vite React plugin, and sets `frontend.react` in `tirian.json`. |
-| `--framework <path>` | Points the new site at a different framework checkout. |
+| `--framework <path>` | Links the new site to a different framework checkout. |
 | `--no-install` | Skips `composer install` and `npm install`. |
 
 To scaffold into a folder that already exists, run `harmony init` inside it. It takes the same options and never overwrites a file that's already there.
@@ -58,8 +58,22 @@ This starts PHP's built in server on `http://127.0.0.1:8900` and a Vite watch bu
 
 Dev builds the same files production uses, so what you see locally is what gets deployed. Adding a new page script under `frontend/src/js/views/` restarts Vite on its own.
 
+## Working on the framework
+
+While you're changing the framework itself, link a site to your local checkout:
+
+```bash
+./harmony framework:link                       # ../tirian-framework
+./harmony framework:link ~/code/tirian-framework
+./harmony framework:unlink
+```
+
+`framework:link` swaps `vendor/tirian/framework` for a symlink to the checkout. `composer.json` and `composer.lock` don't change, so deploys still install the released version. `framework:unlink` removes the link and runs `composer install` to put the locked version back.
+
+While linked, `./harmony` and `./harmony dev` say which checkout they're using. If the checkout needs a composer package the site doesn't have yet, `framework:link` tells you which.
+
 ## Next
 
-- [Configuration](/configuration) for `.env`, `tirian.json` and app config.
-- [Routing](/routing) for how files turn into pages.
-- [Plugins](/plugins) to add sessions and login.
+- [Configuration](configuration.md) for `.env`, `tirian.json` and app config.
+- [Routing](routing/index.md) for how files turn into pages.
+- [Plugins](plugins/index.md) to add sessions and login.

@@ -63,7 +63,7 @@ Session::Login($userId);
 Session::Logout();
 ```
 
-`Login()` starts a fresh session (any old one is thrown away) and sets the cookie. With the [OAuth login](/plugins/oauth-login) plugin you won't call these yourself.
+`Login()` starts a fresh session (any old one is thrown away) and sets the cookie. With the [OAuth login](oauth-login.md) plugin you won't call these yourself.
 
 Nothing happens until something asks. A page that never checks the session never touches the database and never sets a cookie.
 
@@ -84,7 +84,7 @@ A typical endpoint that changes something:
 
 ## CSRF
 
-Each session has its own token. `View::EmbedTags()` puts it in a `<meta name="csrf-token">` tag, and the frontend [request helper](/frontend/requests) sends it as `X-CSRF-Token` with every request. You only add `csrf` to the route, there's nothing else to wire up. Read the token yourself with `Session::CsrfToken()`.
+Each session has its own token. `View::EmbedTags()` puts it in a `<meta name="csrf-token">` tag, and the frontend [request helper](../frontend/requests.md) sends it as `X-CSRF-Token` with every request. You only add `csrf` to the route, there's nothing else to wire up. Read the token yourself with `Session::CsrfToken()`.
 
 ## Apps and bearer tokens
 

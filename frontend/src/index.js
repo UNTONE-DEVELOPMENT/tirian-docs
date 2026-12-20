@@ -1,6 +1,6 @@
 import "tirian/css/index.css";
-import "./vars.css";
-import "./site.css";
+import "./css/vars.css";
+import "./css/site.css";
 import { InitDebugPanel } from "tirian/ui";
 
 InitDebugPanel();

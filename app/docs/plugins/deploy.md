@@ -36,7 +36,7 @@ Read the log with `./harmony deploy:log`, or `./harmony deploy:log 200` for more
 
 ### Migrations during a deploy
 
-If there are pending migrations, the site goes into [maintenance mode](/harmony/maintenance) while they run and comes out when they're done. With nothing pending, only database views are synced and the site stays up. If there's no database configured, this step is skipped.
+If there are pending migrations, the site goes into [maintenance mode](../harmony/maintenance.md) while they run and comes out when they're done. With nothing pending, only database views are synced and the site stays up. If there's no database configured, this step is skipped.
 
 ### Failures and overlaps
 

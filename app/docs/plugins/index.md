@@ -30,10 +30,10 @@ Since `boot.php` is shared by the web and Harmony, enabled plugins are there for
 
 | Plugin | Name | What it does |
 | --- | --- | --- |
-| [Session](/plugins/session) | `session` | Logged in sessions, CSRF tokens, and the `requireLogin`, `csrf`, `sameOrigin` and `noSession` route keys. |
-| [OAuth login](/plugins/oauth-login) | `oauth` | `/login`, `/oauth` and `/logout` through UNTONE ID or osu!. |
-| [Deploy](/plugins/deploy) | `deploy` | Deploys from GitHub when a tag is pushed. |
-| [Memcache](/plugins/memcache) | `memcache` | Query caching and shared rate limits. |
+| [Session](session.md) | `session` | Logged in sessions, CSRF tokens, and the `requireLogin`, `csrf`, `sameOrigin` and `noSession` route keys. |
+| [OAuth login](oauth-login.md) | `oauth` | `/login`, `/oauth` and `/logout` through UNTONE ID or osu!. |
+| [Deploy](deploy.md) | `deploy` | Deploys from GitHub when a tag is pushed. |
+| [Memcache](memcache.md) | `memcache` | Query caching and shared rate limits. |
 
 ## Options
 
@@ -80,6 +80,6 @@ This is for working on the framework itself, sites don't write plugins. A plugin
 | `Register()` | Runs once when enabled. Define config keys, add registry roots and routes here. |
 | `OnRequest()` | Runs on every web request before routing. Keep it cheap. |
 | `Option($name, $default)` | Reads an option. |
-| `Key(...)` | Defines a config key, same arguments as [app config](/configuration#key). |
+| `Key(...)` | Defines a config key, same arguments as [app config](../configuration.md#key). |
 | `AddRoot($registry, $path, $namespace)` | Adds a folder of views, route extensions, migrations and so on. |
 | `static Instance()` | The enabled instance, throws when the plugin is off. |

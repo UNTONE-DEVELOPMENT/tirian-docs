@@ -1,0 +1,43 @@
+.home-header {
+    background: #eee;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.links, .read {
+    padding: 24px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    >a {
+        background: #222;
+        padding: 24px;
+        height: 200px;
+        h1 {
+            font-size: 24px;
+        }
+        text-decoration: none;
+        border-radius: 24px;
+        &:hover {
+            background: #444;
+            transform: translateY(-4px) scale(1.02);
+        }
+        &:active {
+            transform: translateY(0px) scale(1);
+        }
+        transition: all 0.2s ease;
+    }
+
+
+}
+.read {
+
+}
