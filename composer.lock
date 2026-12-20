@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6be72f601571d8e59ed175ad1fc37750",
+    "content-hash": "168abd96c6d18cd544d36434835a8ed1",
     "packages": [
         {
             "name": "bramus/router",
@@ -2546,22 +2546,22 @@
         },
         {
             "name": "tirian/framework",
-            "version": "0.0.2",
+            "version": "0.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/UNTONE-DEVELOPMENT/tirian-framework.git",
-                "reference": "543069f5f395f55b75b30a8a3a3683cba76e0351"
+                "reference": "116c04c8114cf9e1eca87710e6e03395d4764082"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/UNTONE-DEVELOPMENT/tirian-framework/zipball/543069f5f395f55b75b30a8a3a3683cba76e0351",
-                "reference": "543069f5f395f55b75b30a8a3a3683cba76e0351",
+                "url": "https://api.github.com/repos/UNTONE-DEVELOPMENT/tirian-framework/zipball/116c04c8114cf9e1eca87710e6e03395d4764082",
+                "reference": "116c04c8114cf9e1eca87710e6e03395d4764082",
                 "shasum": ""
             },
             "require": {
                 "bramus/router": "^1.6",
                 "league/commonmark": "^2.6",
-                "php": ">=8.1",
+                "php": ">=8.2",
                 "riimu/kit-phpencoder": "^2.4",
                 "robmorgan/phinx": "^0.16",
                 "symfony/yaml": "^6.4 || ^7.0",
@@ -2581,10 +2581,10 @@
                 ]
             },
             "support": {
-                "source": "https://github.com/UNTONE-DEVELOPMENT/tirian-framework/tree/0.0.2",
+                "source": "https://github.com/UNTONE-DEVELOPMENT/tirian-framework/tree/0.0.3",
                 "issues": "https://github.com/UNTONE-DEVELOPMENT/tirian-framework/issues"
             },
-            "time": "2026-12-20T16:35:49+00:00"
+            "time": "2026-12-20T17:00:22+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
