@@ -3,12 +3,18 @@ html {
 }
 
 body {
-    background:
-        radial-gradient(900px 500px at 10% -10%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
-        radial-gradient(700px 400px at 100% 0%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 70%),
-        var(--t-bg);
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    background: #0e0e0f;
+    font-family: "REM", sans-serif;
+    &:before {
+        content: "";
+        top: 0;
+        position: fixed;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--brand);
+        z-index: 92;
+    }
 }
 
 ::selection {
@@ -61,7 +67,7 @@ body {
     align-self: start;
     max-height: 100vh;
     overflow-y: auto;
-    padding: 32px 0 40px;
+    padding: 32px 4px 40px;
 }
 
 .docs-toc {
@@ -104,7 +110,17 @@ a.docs-nav-heading:hover,
 }
 
 .docs-nav-link.active {
-    box-shadow: inset 3px 0 0 var(--brand);
+    position: relative;
+    &:after {
+        content: "";
+        top: 5px;
+        bottom: 5px;
+        left: -2px;
+        width: 4px;
+        border-radius: 4px;
+        background: var(--brand);
+        position: absolute;
+    }
 }
 
 .docs-main {
@@ -188,9 +204,10 @@ a.docs-nav-heading:hover,
 }
 
 .markdown h1 {
-    font-size: 2.4em;
+    font-size: 50px;
     line-height: 1.15;
-    letter-spacing: -0.025em;
+    font-weight: 900;
+    color: var(--brand);
 }
 
 .markdown .lead {
@@ -386,5 +403,25 @@ a.docs-nav-heading:hover,
     .docs-pager-link {
         min-width: 0;
         flex: 1;
+    }
+}
+
+.footer {
+    width: 100%;
+    background: black;
+    >div {
+        max-width: 1600px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin: 0 auto;
+    }
+    img {
+        height: 32px;
+        opacity: 0.6;
+    }
+    p {
+        margin-left: auto;
     }
 }

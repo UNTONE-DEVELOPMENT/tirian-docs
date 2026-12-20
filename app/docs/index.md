@@ -16,7 +16,7 @@ The rule everything follows: **as little code in the app as possible, as much ex
 - **Plugins** that ship with the framework and are switched on in code: Session, OAuth login, Deploy and Memcache. See [Plugins](/plugins).
 - **Database** helpers with raw SQL, Phinx migrations and database views. See [Database](/database).
 - **Harmony**, the command line tool for the dev server, migrations, tasks and deploys. See [Harmony](/harmony).
-- **A frontend package** (`tirian` on the npm side) with a Vite setup, the D2 DOM helper, a request helper, toasts, overlays and React islands.
+- **A frontend package** (`tirian` on the npm side) with a Vite setup, the D2 DOM helper, a request helper, toasts, overlays and React islands. See [Frontend](/frontend).
 
 ## How it's split up
 

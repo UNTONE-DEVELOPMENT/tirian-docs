@@ -23,7 +23,7 @@ Every `.env` key has to be defined somewhere, with a type. The framework defines
 
 `env:check` prints every key, its type, where its value came from, and what's wrong: missing required keys, keys in `.env` nothing defines, and plugins set up in `tirian.json` that are never enabled.
 
-On the web, a config problem stops every request with an error listing the problems. On the command line it stops most commands. The ones that don't need a working config still run: `env:check`, `env:migrate`, `dev`, `build`, `up`, `down`, `cron:units`, `deploy:log`, `new` and `init`.
+On the web, a config problem stops every request with a 500. The problems are written to the PHP error log, and shown on the page when `DEV=true`. On the command line it stops most commands. The ones that don't need a working config still run: `env:check`, `env:migrate`, `dev`, `build`, `up`, `down`, `cron:units`, `deploy:log`, `new` and `init`.
 
 ## Framework keys
 
