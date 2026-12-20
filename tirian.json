@@ -1,0 +1,6 @@
+{
+    "name": "docs",
+    "frontend": {
+        "react": false
+    }
+}

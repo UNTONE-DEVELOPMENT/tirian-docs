@@ -1,0 +1,9 @@
+:root {
+    --brand: #2f4eff;
+    --brand-soft: color-mix(in srgb, var(--brand) 16%, transparent);
+    --t-accent: #8a9bff;
+    --docs-code-bg: #141416;
+    --docs-sidebar-width: 250px;
+    --docs-toc-width: 210px;
+    --docs-font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, monospace;
+}
