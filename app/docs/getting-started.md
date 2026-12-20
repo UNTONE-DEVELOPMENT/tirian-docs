@@ -4,7 +4,7 @@ order: 1
 description: Make a site and run it.
 ---
 
-You need PHP 8.1 or newer, composer and npm.
+You need PHP 8.2 or newer, composer and npm.
 
 ## Make a site
 
