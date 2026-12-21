@@ -23,6 +23,7 @@ If the framework is installed through composer instead, `vendor/bin/harmony new 
 | Option | What it does |
 | --- | --- |
 | `--react` | Adds React, ReactDOM and the Vite React plugin, and sets `frontend.react` in `tirian.json`. |
+| `--svelte` | Adds Svelte and the Vite Svelte plugin, and sets `frontend.svelte` in `tirian.json`. |
 | `--framework <path>` | Links the new site to a different framework checkout. |
 | `--no-install` | Skips `composer install` and `npm install`. |
 

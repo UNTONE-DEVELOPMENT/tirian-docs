@@ -105,7 +105,9 @@ Change the look through the variables in `vars.css`:
 | `tirian/requests` | [Requests](requests.md) on their own. |
 | `tirian/ui` | [Toasts, overlays, modals, loaders and the debug panel](ui.md). |
 | `tirian/utils` | Small helpers, see [below](#utilities). |
-| `tirian/react` | [React islands](react-islands.md). |
+| `tirian/react` | React [islands](islands.md). |
+| `tirian/svelte` | Svelte [islands](islands.md). |
+| `tirian/islands` | The shared island element, for [another framework](islands.md#another-framework). |
 | `tirian/vite` | The Vite config. |
 | `tirian/css/*` | The stylesheets. |
 

@@ -94,15 +94,16 @@ throw ViewStop::Message(403, "no_permission");
 
 `ViewStop::Message()` sends JSON on api routes and plain text everywhere else.
 
-## React islands
+## Islands
 
-With a site made using `--react`, a view can mount a component:
+With a site made using `--react` or `--svelte`, a view can mount a component:
 
 ```php
 View::ReactIsland("NoteEditor", ["id" => $id]);
+View::SvelteIsland("forms/Login", ["next" => "/notes"]);
 ```
 
-The props are passed to the component as JSON.
+The props are passed to the component as JSON. See [Islands](../frontend/islands.md).
 
 ## Reference
 
@@ -115,4 +116,6 @@ The props are passed to the component as JSON.
 | `View::EmbedTags()` | Embed and CSRF meta tags. |
 | `View::Redirect($url, $code = 302)` | Redirects and stops the view. |
 | `View::Status($code)` | Renders the status page for a code. |
+| `View::Island($type, $name, $props = [], $className = "")` | Outputs an island for `$type` (`react`, `svelte`). |
 | `View::ReactIsland($name, $props = [], $className = "")` | Outputs a React island. |
+| `View::SvelteIsland($name, $props = [], $className = "")` | Outputs a Svelte island. |

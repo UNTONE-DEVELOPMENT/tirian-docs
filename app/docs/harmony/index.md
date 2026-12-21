@@ -67,7 +67,7 @@ See [Tasks and cron](tasks.md).
 
 | Command | What it does |
 | --- | --- |
-| `new <folder>` | Makes a new site. `--react`, `--framework <path>`, `--no-install`. |
+| `new <folder>` | Makes a new site. `--react`, `--svelte`, `--framework <path>`, `--no-install`. |
 | `init` | Scaffolds the current folder, keeping files that exist. Same options. |
 
 ### Framework

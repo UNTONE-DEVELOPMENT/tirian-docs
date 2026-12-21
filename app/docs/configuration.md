@@ -108,7 +108,7 @@ The framework's database keys work like this: the older `DATABASE_HOSTNAME`, `DA
 ```json
 {
     "name": "my-site",
-    "frontend": { "react": false },
+    "frontend": { "react": false, "svelte": false },
     "dev": { "port": 8900 },
     "plugins": {
         "deploy": { "repositoryOwner": "me", "repository": "my-site" }
@@ -120,6 +120,7 @@ The framework's database keys work like this: the older `DATABASE_HOSTNAME`, `DA
 | --- | --- |
 | `name` | The project name. |
 | `frontend.react` | Turns on the React Vite plugin. Set by `harmony new --react`. |
+| `frontend.svelte` | Turns on the Svelte Vite plugin. Set by `harmony new --svelte`. |
 | `dev.port` | Port for `harmony dev`, 8900 by default. |
 | `plugins.<name>` | Settings for a plugin. Options passed to `$app->Enable()` win over these. See [Plugins](plugins/index.md). |
 | `database.softDelete` | Tables that get soft delete views. See [Database views](database/views.md). |
