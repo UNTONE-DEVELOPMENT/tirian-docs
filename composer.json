@@ -7,7 +7,7 @@
         }
     ],
     "require": {
-        "tirian/framework": "~0.0.5"
+        "tirian/framework": "~0.0.6"
     },
     "autoload": {
         "psr-4": {

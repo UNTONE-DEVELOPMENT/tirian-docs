@@ -88,7 +88,7 @@ See [Services](../../Backend/Services/Index.md).
 | --- | --- |
 | `framework:link [path]` | Uses a local framework checkout instead of the installed one. Defaults to `../tirian-framework`. See [Working on the framework](../GettingStarted.md#working-on-the-framework). |
 | `framework:unlink` | Goes back to the version in `composer.lock`. |
-| `framework:update` | Updates to the newest framework tag. A link stays in place. |
+| `framework:update` | Updates to the newest framework tag, `bun.lock` included. A link stays in place. |
 
 `new` and `init` also work outside a site: from a framework checkout (`./tirian-framework/harmony new ./site`) or through composer (`vendor/bin/harmony new ./site`). Everything else needs a site.
 
