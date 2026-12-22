@@ -1,0 +1,8 @@
+{
+    "name": "docs",
+    "private": true,
+    "workspaces": [
+        "frontend",
+        "vendor/tirian/framework/frontend"
+    ]
+}

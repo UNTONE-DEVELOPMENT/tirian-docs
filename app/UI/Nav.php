@@ -4,16 +4,54 @@ namespace App\UI;
 
 use Tirian\Frontend\Content;
 
-// the sidebar: loose pages first, then one section per folder, titled and ordered by its index page
+// the top folders in site/Content/Docs are tabs, the folders inside those are sidebar sections
 class Nav
 {
-    static function Sections()
+    // the tab a page from Content::Pages() is in
+    private static function TabOf($page)
+    {
+        return explode("/", $page["folder"])[0];
+    }
+
+    // the tab the page at $path is in
+    static function TabFor($path)
+    {
+        foreach (Content::Pages() as $page) {
+            if ($page["path"] == $path) {
+                return self::TabOf($page);
+            }
+        }
+        return "";
+    }
+
+    // every top folder with an index page, named after the folder and ordered by the index page
+    static function Tabs()
+    {
+        $tabs = [];
+        foreach (Content::Pages() as $page) {
+            $tab = self::TabOf($page);
+            if (!$page["index"] || $tab == "" || $page["folder"] != $tab) {
+                continue;
+            }
+            $tabs[] = ["title" => $tab, "path" => $page["path"]];
+        }
+        return $tabs;
+    }
+
+    // a tab's sidebar: its index and loose pages first, then one section per folder, titled and ordered by its index page
+    static function Sections($tab)
     {
         $sections = [];
         foreach (Content::Pages() as $page) {
-            // grouped by the top folder inside site/Content/Docs, whatever url prefix the docs live under
-            $key = explode("/", $page["folder"])[0];
-            $isIndex = $page["index"] && $page["folder"] == $key;
+            if (self::TabOf($page) != $tab) {
+                continue;
+            }
+
+            $key = "";
+            $parts = explode("/", $page["folder"]);
+            if (isset($parts[1])) {
+                $key = $parts[1];
+            }
 
             if (!isset($sections[$key])) {
                 $sections[$key] = [
@@ -24,7 +62,12 @@ class Nav
                 ];
             }
 
-            if ($isIndex && $key != "") {
+            // the tab's own index, its order is for the tabs so in here it's always first
+            if ($page["index"] && $key == "") {
+                array_unshift($sections[$key]["pages"], $page);
+                continue;
+            }
+            if ($page["index"] && $page["folder"] == $tab . "/" . $key) {
                 $sections[$key]["title"] = $page["title"];
                 $sections[$key]["path"] = $page["path"];
                 $sections[$key]["order"] = $page["order"];
@@ -48,11 +91,11 @@ class Nav
         return $sections;
     }
 
-    // every page in sidebar order
-    static function Flat()
+    // every page of a tab in sidebar order
+    static function Flat($tab)
     {
         $flat = [];
-        foreach (self::Sections() as $section) {
+        foreach (self::Sections($tab) as $section) {
             if ($section["path"] !== null) {
                 $flat[] = ["path" => $section["path"], "title" => $section["title"]];
             }
@@ -63,10 +106,10 @@ class Nav
         return $flat;
     }
 
-    // the pages before and after $path, null at either end
+    // the pages before and after $path in its tab, null at either end
     static function Neighbours($path)
     {
-        $flat = self::Flat();
+        $flat = self::Flat(self::TabFor($path));
         $result = ["previous" => null, "next" => null];
 
         foreach ($flat as $index => $page) {

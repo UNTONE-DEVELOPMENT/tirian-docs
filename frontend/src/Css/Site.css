@@ -1,9 +1,9 @@
 html {
-    scroll-padding-top: 24px;
+    scroll-padding-top: 96px;
 }
 
 body {
-    background: #0e0e0f;
+    background: var(--docs-bg);
     font-family: "REM", sans-serif;
     &:before {
         content: "";
@@ -124,8 +124,50 @@ a.docs-nav-heading:hover,
 }
 
 .docs-main {
-    padding: 56px 0 80px;
+    padding: 0 0 80px;
     min-width: 0;
+}
+
+.docs-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 6px;
+    margin-bottom: 24px;
+    padding: 24px 0 16px;
+    background: var(--docs-bg);
+
+    .docs-tab {
+        position: relative;
+        padding: 8px 16px;
+        font-weight: 600;
+        color: var(--t-fg-dim);
+        text-decoration: none;
+        border-radius: var(--t-radius-small);
+        transition: color 0.15s ease, background 0.15s ease;
+
+        &:hover {
+            color: var(--t-fg);
+            background: var(--t-bg-2);
+        }
+
+        &.active {
+            color: var(--t-fg);
+            background: var(--brand-soft);
+
+            &:after {
+                content: "";
+                position: absolute;
+                left: 8px;
+                right: 8px;
+                bottom: -2px;
+                height: 4px;
+                border-radius: 4px;
+                background: var(--brand);
+            }
+        }
+    }
 }
 
 .docs-toc-title {
@@ -364,10 +406,6 @@ a.docs-nav-heading:hover,
 
     .docs-logo {
         display: none;
-    }
-
-    .docs-main {
-        padding-top: 24px;
     }
 
     .site-menu-toggle {

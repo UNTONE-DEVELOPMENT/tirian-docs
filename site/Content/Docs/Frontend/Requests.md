@@ -3,7 +3,7 @@ title: Requests
 order: 2
 ---
 
-The request functions talk to your [api routes](../Routing/Api.md). They send JSON, add the CSRF token, unpack the response, and deal with errors so each call site doesn't have to.
+The request functions talk to your [api routes](../Backend/Routing/Api.md). They send JSON, add the CSRF token, unpack the response, and deal with errors so each call site doesn't have to.
 
 ```js
 import { DoRequest } from "tirian";
@@ -22,17 +22,49 @@ if (response.success === true) {
 
 | Response | What happens |
 | --- | --- |
-| `success: -1` | An error toast with a "More Info" button showing the error. Throws a `RequestError`. |
-| `success: -2` | A toast showing `message`. Doesn't throw, the response is returned. |
-| `message: "no_permission"` | A toast and a throw. |
-| `message: "rate_limited"` | A toast and a throw. |
-| HTTP 400, 401, 403, 404, 503 | Throws a `RequestError` with `status` and `body`. |
+| has an `alert` | See [alerts](#alerts). |
+| HTTP 5xx without JSON | The same as a `system_error` alert. |
+| HTTP 413 | A toast saying the file is too big. Throws a `RequestError`. |
+| any other HTTP 4xx or 5xx | Throws a `RequestError` with `status` and `body`, no toast. |
 | anything else | Returned. |
 
 So in practice you check `success === true` and leave the rest alone.
 
-- **Packed lists.** [Packed responses](../Routing/Api.md#packed-responses) are unpacked back into normal arrays of objects.
+If you catch a `RequestError` and show your own message, check `error.shown` first. It's `true` when a toast already went up for it.
+
+- **Packed lists.** [Packed responses](../Backend/Routing/Api.md#packed-responses) are unpacked back into normal arrays of objects.
 - **Non-JSON answers** are returned as a string.
+
+## Alerts
+
+An [alert](../Backend/Routing/Api.md#alerts) in a response is dealt with before your code gets it:
+
+| `alert` | What happens | Your code |
+| --- | --- | --- |
+| `system_error` | A toast with a "More Info" button showing the error. | stops |
+| `restricted` | A toast. | stops |
+| `logged_out` | A toast with a button to `/login`. | stops |
+| `page_expired` | A toast with a reload button. | stops |
+| `rate_limited` | A toast. | stops |
+| `maintenance` | A toast. | stops |
+| `message` | A toast showing `message`. | carries on |
+| anything else | A toast showing `message`. | stops |
+
+"Stops" means a `RequestError` is thrown with `shown: true`. Its `message` is the alert.
+
+`Requests.OnAlert()` runs your own code for an alert. It works for your own alerts, and replaces what's built in for the others:
+
+```js
+import { Requests } from "tirian";
+
+Requests.OnAlert("needs_supporter", (response) => {
+    ShowSupporterPopup();
+});
+```
+
+It returns a function that removes it again.
+
+The old `success: -1` and `success: -2` still work, as `system_error` and `message`.
 
 ## Functions
 
@@ -41,7 +73,7 @@ So in practice you check `success === true` and leave the rest alone.
 | `DoRequest(method, url, data, options)` | A normal request. |
 | `DoRequestWithLoader(method, url, data, loadingText, options)` | The same, with a full screen loader while it runs. |
 | `DoRequestWithFile(method, url, data, options)` | Sends `data` as `multipart/form-data`, for `File` and `Blob` values. |
-| `DoRequestCache(method, url, data, ttl, options)` | Cached for `ttl` seconds (5 by default) in IndexedDB. Identical requests in flight at the same time share one. |
+| `DoRequestCache(method, url, data, ttl, options)` | Cached for `ttl` seconds (5 by default) in IndexedDB, only when `success` is `true`. Identical requests in flight at the same time share one. |
 | `BustCache(method, url, data, options)` | Drops a cached response. |
 | `UploadToSignedUrl(url, file, contentType, onProgress)` | Uploads a file with a `PUT` to a presigned bucket url. |
 
@@ -74,22 +106,12 @@ If the page has an element with `id="request-loader"`, the `loader-hidden` class
 
 ### Texts
 
-The toast texts are in `Requests.strings`:
+The toast texts are in `Requests.strings`, the default text of an alert is under its name:
 
 ```js
 import { Requests } from "tirian";
 
 Requests.strings.rate_limited = "Too fast, wait a moment.";
-```
-
-### Messages
-
-`Requests.OnMessage()` runs your own code for a response message, and replaces the default toast for it:
-
-```js
-Requests.OnMessage("no_permission", () => {
-    location.href = "/login";
-});
 ```
 
 ### Hooks

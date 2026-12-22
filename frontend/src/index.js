@@ -1,9 +1,9 @@
 import "tirian/css/index.css";
 import "./Css/Vars.css";
 import "./Css/Site.css";
-import { InitDebugPanel } from "tirian/ui";
+import { StartTirian } from "tirian";
 
-InitDebugPanel();
+StartTirian();
 
 // the sidebar slides in on small screens
 const toggle = document.querySelector(".site-menu-toggle");

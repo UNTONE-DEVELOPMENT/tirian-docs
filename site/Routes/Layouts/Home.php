@@ -12,10 +12,10 @@ View::Layout("Base");
 </div>
 
 <div class="links">
-    <a href="/docs">
+    <a href="/docs/guide">
         <h1>Documentation</h1>
     </a>
-    <a href="/docs/getting_started">
+    <a href="/docs/guide/getting_started">
         <h1>Getting Started</h1>
     </a>
 </div>

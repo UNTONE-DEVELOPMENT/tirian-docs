@@ -15,47 +15,21 @@ For React:
 
 ```bash
 cd frontend
-npm install react react-dom
-npm install -D @vitejs/plugin-react
+bun add react react-dom
+bun add -d @vitejs/plugin-react
 ```
 
 For Svelte:
 
 ```bash
 cd frontend
-npm install svelte
-npm install -D @sveltejs/vite-plugin-svelte
+bun add svelte
+bun add -d @sveltejs/vite-plugin-svelte
 ```
 
-Put components in `frontend/src/JS/Islands/` and mount them once in `src/index.js`:
+Put components in `frontend/src/JS/Islands/`, as `.jsx`, `.tsx` or `.svelte`. [`StartTirian()`](Index.md#starttirian) finds and mounts them, there's nothing else to add. Restart `./harmony dev` after changing `tirian.json`.
 
-```js
-// frontend/src/index.js
-import { MountIslands } from "tirian/react";
-
-MountIslands(import.meta.glob("./JS/Islands/**/*.jsx"));
-```
-
-```js
-// frontend/src/index.js
-import { MountIslands } from "tirian/svelte";
-
-MountIslands(import.meta.glob("./JS/Islands/**/*.svelte"));
-```
-
-With both, import them under different names:
-
-```js
-import { MountIslands as MountReact } from "tirian/react";
-import { MountIslands as MountSvelte } from "tirian/svelte";
-
-MountReact(import.meta.glob("./JS/Islands/**/*.jsx"));
-MountSvelte(import.meta.glob("./JS/Islands/**/*.svelte"));
-```
-
-`harmony new --react` and `--svelte` add the packages and the config but not these lines, so add them yourself.
-
-The glob is lazy, so each component is only downloaded on pages that use it. Pass `{ eager: true }` to `import.meta.glob` to bundle them all up front instead.
+Each component is only downloaded on pages that use it. A framework that's not turned on in `tirian.json` isn't in the build at all.
 
 Svelte islands need Svelte 5.
 
@@ -68,7 +42,7 @@ An island is named by its path under `Islands/`, without the extension:
 | `JS/Islands/NoteEditor.jsx` | `NoteEditor` |
 | `JS/Islands/Forms/Login.svelte` | `Forms/Login` |
 
-From a view:
+From a [view](../Backend/Routing/Views.md#islands):
 
 ```php
 <?php View::ReactIsland("NoteEditor", ["id" => $note["ID"], "body" => $note["Body"]]); ?>
@@ -113,11 +87,13 @@ For React, to put every island inside the same providers (a theme, a store), pas
 
 ```js
 import { createElement } from "react";
-import { MountIslands } from "tirian/react";
+import { StartTirian } from "tirian";
 import { ThemeProvider } from "./components/ThemeProvider.jsx";
 
-MountIslands(import.meta.glob("./JS/Islands/**/*.jsx"), {
-    wrap: (tree) => createElement(ThemeProvider, null, tree),
+StartTirian({
+    react: {
+        wrap: (tree) => createElement(ThemeProvider, null, tree),
+    },
 });
 ```
 
@@ -126,13 +102,30 @@ MountIslands(import.meta.glob("./JS/Islands/**/*.jsx"), {
 For Svelte, pass `context` instead. Every island can read it with `getContext`:
 
 ```js
-import { MountIslands } from "tirian/svelte";
+import { StartTirian } from "tirian";
 import { theme } from "./theme.svelte.js";
 
-MountIslands(import.meta.glob("./JS/Islands/**/*.svelte"), {
-    context: new Map([["theme", theme]]),
+StartTirian({
+    svelte: {
+        context: new Map([["theme", theme]]),
+    },
 });
 ```
+
+## Islands in another folder
+
+Islands that aren't in `JS/Islands/` are mounted with `MountIslands`, next to `StartTirian()`. Both work together:
+
+```js
+// frontend/src/index.js
+import { StartTirian } from "tirian";
+import { MountIslands } from "tirian/react";
+
+StartTirian();
+MountIslands(import.meta.glob("./Shop/Islands/**/*.jsx"));
+```
+
+Svelte's is in `tirian/svelte`. It takes the same options as `StartTirian`, so `{ wrap }` or `{ context }`. Names are the path after the last `Islands/`, or the path from `src/index.js` when there's no folder called that.
 
 ## When something's wrong
 

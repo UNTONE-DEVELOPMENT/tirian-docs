@@ -8,7 +8,7 @@
         "build": "vite build"
     },
     "dependencies": {
-        "tirian": "file:../vendor/tirian/framework/frontend",
+        "tirian": "workspace:*",
         "highlight.js": "^11.11.1"
     },
     "devDependencies": {

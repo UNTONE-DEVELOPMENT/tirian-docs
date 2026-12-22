@@ -5,13 +5,15 @@ use Tirian\Frontend\Content;
 use Tirian\Frontend\View;
 
 View::Layout("Base");
+
+$currentTab = Nav::TabFor(Content::$path);
 ?>
 <div class="docs">
     <aside class="docs-sidebar">
         <a class="docs-logo" href="/">
             <img src="/img/tirian-logo-for-black-bg.svg" alt="Tirian" width="486" height="211">
         </a>
-        <?php foreach (Nav::Sections() as $section) { ?>
+        <?php foreach (Nav::Sections($currentTab) as $section) { ?>
             <div class="docs-nav-section">
                 <?php if ($section["title"] != "") { ?>
                     <?php if ($section["path"] !== null) { ?>
@@ -39,6 +41,17 @@ View::Layout("Base");
         <?php } ?>
     </aside>
     <main class="docs-main">
+        <nav class="docs-tabs">
+            <?php foreach (Nav::Tabs() as $tab) { ?>
+                <?php
+                $class = "docs-tab";
+                if ($tab["title"] == $currentTab) {
+                    $class .= " active";
+                }
+                ?>
+                <a class="<?= $class ?>" href="<?= e($tab["path"]) ?>"><?= e($tab["title"]) ?></a>
+            <?php } ?>
+        </nav>
         <?= View::$currentContent ?>
     </main>
     <aside class="docs-toc"></aside>
