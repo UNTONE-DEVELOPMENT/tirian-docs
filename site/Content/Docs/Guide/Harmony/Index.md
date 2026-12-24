@@ -167,6 +167,7 @@ class ClearAvatars extends HarmonyCommand
 | `static $group` | The heading it's listed under. Defaults to `Site`, a new name makes a new group. |
 | `static $usage` | The arguments, shown after the name in the list, like `<user id>` or `[port]`. |
 | `static $flags` | An array of flags, shown on their own line under the command, like `["--dry-run"]`. |
+| `static $dangerous` | Set to `true` to show it in red in the list, for commands that delete or undo things. |
 | `static $allowInvalidConfig` | Set to `true` to run even when the config has problems. |
 | `Run($params)` | The arguments after the command name. Return an int to set the exit code. |
 
