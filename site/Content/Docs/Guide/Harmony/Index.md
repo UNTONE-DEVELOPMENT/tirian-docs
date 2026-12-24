@@ -66,10 +66,44 @@ See [Tasks and cron](Tasks.md).
 
 See [Services](../../Backend/Services/Index.md).
 
+### Roles
+
+| Command | What it does |
+| --- | --- |
+| `roles:list` | Lists every role. |
+| `roles:give <user id> <role key>` | Gives a user a role. |
+| `roles:take <user id> <role key>` | Takes it away. |
+
+These come with the [Roles plugin](../../Backend/Plugins/Roles.md), so they're only there when it's on.
+
+### Testing
+
+| Command | What it does |
+| --- | --- |
+| `test [flow or task] [--show]` | Uses the site in a real browser, the `Full` flow by default. Only with `DEV=true`. See [Testing](../Testing.md). |
+
+### Users
+
+| Command | What it does |
+| --- | --- |
+| `user:scrub <user id> [--yes]` | Removes every mention of a user from the database, only with `DEV=true`. Asks first, unless there's `--yes`. |
+
+See [Scrubbing a user](../../Backend/Routing/Api.md#scrubbing-a-user).
+
+### Translations
+
+Only with the [Translations plugin](../../Backend/Plugins/Translations.md).
+
+| Command | What it does |
+| --- | --- |
+| `translations:extract` | Writes `messages.pot` from every string in PHP and JS. |
+| `translations:compile` | Turns the `.po` files into what the site reads. |
+
 ### Deploys and maintenance
 
 | Command | What it does |
 | --- | --- |
+| `tag <version> [--no-test]` | Makes a git tag. Runs the tests first with `TEST_BEFORE_TAG=true`. |
 | `deploy [tag]` | Deploys the newest tag, or the one given. See [Deploy](../../Backend/Plugins/Deploy.md). |
 | `deploy:log [lines]` | Shows the end of the deploy log. |
 | `down [seconds]` | Turns [maintenance mode](Maintenance.md) on. |
@@ -130,6 +164,9 @@ class ClearAvatars extends HarmonyCommand
 | --- | --- |
 | `static $name` | The command name. Defaults to the lowercase class name. |
 | `static $description` | Shown in the command list. |
+| `static $group` | The heading it's listed under. Defaults to `Site`, a new name makes a new group. |
+| `static $usage` | The arguments, shown after the name in the list, like `<user id>` or `[port]`. |
+| `static $flags` | An array of flags, shown on their own line under the command, like `["--dry-run"]`. |
 | `static $allowInvalidConfig` | Set to `true` to run even when the config has problems. |
 | `Run($params)` | The arguments after the command name. Return an int to set the exit code. |
 

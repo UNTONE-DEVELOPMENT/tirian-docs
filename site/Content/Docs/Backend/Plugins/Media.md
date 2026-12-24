@@ -10,7 +10,7 @@ $app->Enable(S3::class);
 $app->Enable(Media::class);
 ```
 
-It needs the [S3 plugin](S3.md), enabled before it. Resizing is done by the `MediaProcessor` [service](../Services/Index.md), which uses sharp on Bun, so run `./harmony install` after enabling it and set the service up on the server.
+It needs the [S3 plugin](S3.md), enabled before it. Resizing is done by the `MediaProcessor` [service](../Services/Index.md), which uses sharp on Bun, so run `./harmony install` and `./harmony db:migrate` after enabling it, and set the service up on the server.
 
 ## Config
 
@@ -22,7 +22,7 @@ It needs the [S3 plugin](S3.md), enabled before it. Resizing is done by the `Med
 
 | Table | What's in it |
 | --- | --- |
-| `Tirian_Media` | One row per file: `Hash`, `PerceptualHash`, `FirstUploader`, `Created`. |
+| `Tirian_Media` | One row per file: `Hash`, `Perceptual_Hash`, `First_Uploader`, `Created`. |
 | `Tirian_Media_Sizes` | Every file made for a hash, the original included. `Ready` is `0` queued, `1` processing, `10` done, `-1` failed. |
 
 The app never stores urls, only hashes. Anything the app decides about an image (alt text, order, captions) lives in the app's own tables next to the hash.
@@ -61,13 +61,13 @@ Boxes are real pixels: ask for double what's on screen for sharp images. `Min` a
 For lists, `MapHashes` fetches every hash in one query:
 
 ```php
-Media::MapHashes($items, "Cover", "CoverMedia");   // sets $item["CoverMedia"] on every row
+Media::MapHashes($items, "Cover", "Cover_Media");   // sets $item["Cover_Media"] on every row
 ```
 
 `LightboxItem` turns media into an item for the [lightbox](../../Frontend/UI/Lightbox.md), the original at full size with the smallest size as its thumbnail:
 
 ```php
-$items[] = Media::LightboxItem($media, $image["AltText"], $image["Caption"]);
+$items[] = Media::LightboxItem($media, $image["Alt_Text"], $image["Caption"]);
 ```
 
 The alt text and caption are optional. It returns `null` when `$media` is `null`.

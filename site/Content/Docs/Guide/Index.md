@@ -13,7 +13,7 @@ The rule everything follows: **as little code in the app as possible, as much ex
 
 - **Routing** from files: `site/Routes/Views/About.php` is `/about`, `site/Routes/Api/Notes/Add.php` is `POST /api/notes/add`. See [Routing](../Backend/Routing/Index.md).
 - **Route blocks**, a small header at the top of a file for things like rate limits and login checks. See [Route blocks](../Backend/Routing/RouteBlocks.md).
-- **Plugins** that ship with the framework and are switched on in code: Session, OAuth login, Deploy, Memcache, S3, Media, Mail, an admin, error collecting and health checks. See [Plugins](../Backend/Plugins/Index.md).
+- **Plugins** that ship with the framework and are switched on in code: Session, OAuth login, Deploy, Memcache, S3, Media, Mail, an admin, error collecting, roles, health checks, a page router, translations and Weblate. See [Plugins](../Backend/Plugins/Index.md).
 - **Database** helpers with raw SQL, Phinx migrations and database views. See [Database](../Backend/Database/Index.md).
 - **Harmony**, the command line tool for the dev server, migrations, tasks and deploys. See [Harmony](Harmony/Index.md).
 - **Services**, long running Bun processes for things a request can't do: image processing, websockets, bots. See [Services](../Backend/Services/Index.md).
@@ -26,6 +26,7 @@ The rule everything follows: **as little code in the app as possible, as much ex
 | `tirian/framework` | The composer package. PHP code under the `Tirian\` namespace, plus `vendor/bin/harmony`. |
 | `frontend/` in the package | The JS package `tirian`, a workspace the site's `frontend/` depends on. |
 | `services/` in the package | `tirian-services`, the base class and runner for [services](../Backend/Services/Index.md). |
+| `testing/` in the package | `tirian-testing`, what a site's [tests](Testing.md) are written with. Only installed when it has any. |
 | A site | `site/` holds what Tirian reads (routes, content, migrations, tasks), `app/` holds your own classes under `App\`. |
 
 ## A whole site

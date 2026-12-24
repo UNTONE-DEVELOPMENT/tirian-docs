@@ -9,11 +9,11 @@ Migrations are [Phinx](https://book.cakephp.org/phinx/0/en/migrations.html) migr
 | --- | --- |
 | Site migrations | `site/Database/Migrations/` |
 | Seeds | `site/Database/Seeds/` |
-| Tracking table | `System_Phinx` |
+| Tracking table | `Tirian_Phinx` |
 | Order | by the date in the file name |
 | Charset | `utf8mb4`, `utf8mb4_unicode_ci` |
 
-The framework and plugins bring their own migrations (the `System_Tasks` table, the Session plugin's `System_Sessions`), and those run along with yours.
+The framework and plugins bring their own migrations (the `Tirian_Tasks` table, the Session plugin's `Tirian_Sessions`), and those run along with yours.
 
 ## A migration
 
@@ -32,10 +32,10 @@ final class UsersAndNotes extends AbstractMigration
     {
         $this->table('Notes', ['id' => false, 'primary_key' => ['ID']])
             ->addColumn('ID', 'biginteger', ['null' => false, 'signed' => false, 'identity' => true])
-            ->addColumn('UserID', 'biginteger', ['null' => false, 'signed' => false])
+            ->addColumn('User_ID', 'biginteger', ['null' => false, 'signed' => false])
             ->addColumn('Body', 'text', ['null' => false])
             ->addColumn('Date', 'datetime', ['null' => false])
-            ->addIndex(['UserID'], ['name' => 'UserID'])
+            ->addIndex(['User_ID'], ['name' => 'User_ID'])
             ->create();
     }
 
@@ -47,6 +47,10 @@ final class UsersAndNotes extends AbstractMigration
 ```
 
 Use `change()` instead of `up()` and `down()` when Phinx can work out the reverse on its own.
+
+Tirian's own tables and columns have an underscore between every word, with `ID`, `IP` and `URL` in capitals: `User_ID`, `Last_Used`, `Tirian_Task_Runs`. Yours don't have to match, but it reads better when they do.
+
+Framework and plugin tables start with `Tirian_`. A site's own tables shouldn't.
 
 ## Two ways to write one
 
@@ -78,6 +82,8 @@ Runs every pending migration, then syncs [database views](Views.md). With `--tar
 
 With `DEV=true`, `db:migrate` also refreshes `Schema.php` after running, as long as the database had no changes outside migrations beforehand. If it did, the snapshot is left alone and you're told to run `db:generate` first, so nothing you changed by hand gets lost. Outside dev the snapshot is never touched, so a deploy can't leave the server with a changed file.
 
+`./harmony dev` never runs migrations itself. It says in red how many are pending when it starts, and again when a new one shows up.
+
 ## Other commands
 
 | Command | What it does |
@@ -99,7 +105,7 @@ final class SplitNames extends Migration
 {
     public function up(): void
     {
-        $this->table('Users')->addColumn('FirstName', 'string', ['null' => true])->update();
+        $this->table('Users')->addColumn('First_Name', 'string', ['null' => true])->update();
         $this->Task("Single.SplitNames");
     }
 }

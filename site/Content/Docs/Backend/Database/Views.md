@@ -24,7 +24,7 @@ class NoteCounts extends View
 {
     function Select()
     {
-        return "SELECT UserID, COUNT(*) AS Notes FROM Notes GROUP BY UserID";
+        return "SELECT User_ID, COUNT(*) AS Notes FROM Notes GROUP BY User_ID";
     }
 }
 ```

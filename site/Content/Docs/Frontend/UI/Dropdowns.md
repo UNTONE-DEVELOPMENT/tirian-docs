@@ -11,7 +11,7 @@ order: 3
 </div>
 ```
 
-The button opens the element with the same name. Clicking off it or pressing Escape closes it, and only one is open at a time. Several buttons can open the same dropdown.
+The button opens the element with the same name. Clicking off it or pressing Escape closes it, and only one is open at a time. Several buttons can open the same dropdown. Use a `<button>`, anything else is made to work with Tab, Enter and Space.
 
 | Attribute | What it does |
 | --- | --- |
@@ -66,6 +66,8 @@ document.getElementById("sort").create([
 ```
 
 The arguments are the items, the field to show, the index that's selected (`null` shows the `placeholder`, categories don't count), a text that always stays on the button, and the callback. The callback also runs for the default one. `searchable="false"` takes the search box away, typing then jumps to a match.
+
+`setItems(items)` swaps the list later and keeps what's selected, also while it's open. The items need a `value` for that. The callback doesn't run.
 
 It sends a `change` event with the item in `detail`. The "No results" text is in `SearchableDropdown.strings`, from `tirian`.
 

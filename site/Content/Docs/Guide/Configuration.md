@@ -13,6 +13,8 @@ A site has two config files, and they hold different things:
 
 Commit a `.env.example` with every key the site expects, empty where it's a secret.
 
+Real environment variables win over `.env`, so `DB_NAME=other ./harmony db:migrate` works for a single command.
+
 ## Keys are defined, not just read
 
 Every `.env` key has to be defined somewhere, with a type. The framework defines its own, plugins define theirs, and the site defines its own in `site/AppConfig.php`. That's what lets Tirian tell you a key is missing, misspelled or the wrong type before anything breaks.
@@ -25,18 +27,20 @@ Every `.env` key has to be defined somewhere, with a type. The framework defines
 
 A required `.env` key that isn't set only counts as a problem in production. With `DEV=true` the site runs without it, see [Missing keys in dev](#missing-keys-in-dev).
 
-On the web, a config problem stops every request with a 500. The problems are written to the PHP error log, and shown on the page when `DEV=true`. On the command line it stops most commands. The ones that don't need a working config still run: `env:check`, `env:migrate`, `dev`, `build`, `up`, `down`, `cron:units`, `deploy:log`, `new` and `init`.
+On the web, a config problem stops every request with a 500. The problems are written to the PHP error log, and shown on the page when `DEV=true`. On the command line it stops most commands. The ones that don't need a working config still run: `env:check`, `env:migrate`, `install`, `dev`, `build`, `up`, `down`, `cron:units`, `deploy:log`, `new`, `init`, and everything under `framework:` and `translations:`.
 
 ## Framework keys
 
 | Key | Type | Default | What it's for |
 | --- | --- | --- | --- |
 | `URL` | string | `""` | The site's public url. Used for absolute embed urls and the `sameOrigin` check. |
-| `DEV` | bool | `false` | Dev mode: error pages and api errors show details, timings and the debug panel are on, and `db:migrate` refreshes `Schema.php`. |
+| `DEV` | bool | `false` | Dev mode: error pages and api errors show details, timings and the [dev menu](DebugPanel.md) are on, and `db:migrate` refreshes `Schema.php`. |
 | `DB_HOST` | string | `""` | Database host. |
 | `DB_USER` | string | `""` | Database user. |
 | `DB_PASS` | string | `""` | Database password. |
 | `DB_NAME` | string | `""` | Database name. |
+
+The `TEST_` keys are for [testing](Testing.md#settings).
 
 ```php
 use Tirian\Config\FrameworkConfig;

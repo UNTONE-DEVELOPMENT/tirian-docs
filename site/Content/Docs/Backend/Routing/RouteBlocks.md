@@ -52,6 +52,7 @@ Run `./harmony routes` to see the keys on every route. Since it loads every bloc
 | `rateLimit` | count, seconds, bucket (optional) | Allows `count` requests per IP every `seconds`, then sends a 429 with `Retry-After`. The bucket defaults to the route, so give two routes the same bucket name to share a limit. |
 | `cors` | `*` or origins | Lets other sites' JS read the response, and answers their preflight requests. See [below](#letting-other-sites-in). |
 | `cache` | seconds | Sends `Cache-Control: public, max-age=...` and `Expires`. |
+| `permission` | permission, `unlessBlocked` (optional) | Only lets in users with this [permission](../Permissions.md#on-a-route), or with `unlessBlocked` everyone logged in it isn't blocked for. Needs the Session plugin. |
 
 The [Session plugin](../Plugins/Session.md) adds these:
 
@@ -78,7 +79,7 @@ Keys don't run in the order you write them. Each extension says what it runs bef
 
 - `cors` runs first, so the other site can read errors too.
 - `method`, `rateLimit` and `noSession` run before everything else, so a bad request is turned away before any real work.
-- `sameOrigin` runs before `requireLogin` and `csrf`, and `csrf` runs after `requireLogin`.
+- `sameOrigin` runs before `requireLogin` and `csrf`, and `csrf` runs after `requireLogin`. `permission` runs after all three.
 - `cache` runs after everything else.
 
 If two extensions end up needing to run before each other, you get an error naming them.

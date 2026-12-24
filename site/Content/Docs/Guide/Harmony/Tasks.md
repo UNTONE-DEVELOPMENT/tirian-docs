@@ -120,6 +120,6 @@ Nothing runs it in dev, so start `./harmony cron:fast` yourself when you need it
 
 ## Tracking
 
-Every run is recorded in `System_Tasks`: the task's name, frequency, when it last ran, and whether it's `running`, `success` or `failed`. This table is how `cron` knows what's due, and it's a quick way to see if something's been failing.
+Every run is recorded in `Tirian_Tasks`: the task's name, frequency, when it last ran, and whether it's `running`, `success` or `failed`. This table is how `cron` knows what's due, and it's a quick way to see if something's been failing.
 
-`System_Task_Runs` keeps every run of the last 30 days with its output, which is what the [admin](../../Backend/Plugins/Admin.md)'s history shows. For tasks under 60 seconds only failed runs are saved, and only the newest 500.
+`Tirian_Task_Runs` keeps every run of the last 30 days with its output, which is what the [admin](../../Backend/Plugins/Admin.md)'s history shows. For tasks under 60 seconds only failed runs are saved, and only the newest 500.

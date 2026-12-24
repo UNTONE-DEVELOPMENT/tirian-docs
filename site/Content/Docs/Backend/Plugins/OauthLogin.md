@@ -78,7 +78,7 @@ class Auth
     static function OnLogin($login)
     {
         $users = Connection::execSelect(
-            "SELECT ID FROM Users WHERE Provider = ? AND ProviderID = ?",
+            "SELECT ID FROM Users WHERE Provider = ? AND Provider_ID = ?",
             "ss",
             [$login["provider"], (string)$login["id"]]
         );
@@ -89,7 +89,7 @@ class Auth
 
         Connection::insert("Users", [
             "Provider" => $login["provider"],
-            "ProviderID" => (string)$login["id"],
+            "Provider_ID" => (string)$login["id"],
             "Username" => $login["username"],
             "Date" => date("Y-m-d H:i:s"),
         ]);

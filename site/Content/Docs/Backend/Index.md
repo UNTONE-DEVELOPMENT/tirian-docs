@@ -7,9 +7,12 @@ description: Everything that runs on the server.
 | Section | What's in it |
 | --- | --- |
 | [Routing](Routing/Index.md) | How files become pages and endpoints, layouts, partials, route blocks and content views. |
+| [Permissions](Permissions.md) | Who can do what, in PHP, on routes and in JS. |
 | [Database](Database/Index.md) | Queries, migrations and database views. |
 | [Plugins](Plugins/Index.md) | Sessions, OAuth login, media, mail, deploys and the rest of what ships with Tirian. |
 | [Services](Services/Index.md) | Long running Bun processes, for work that doesn't fit a request. |
+| [Helpers](Helpers.md) | Discord webhooks, the visitor's IP and other small functions. |
+| [Licences](Licences.md) | A list of the open source packages a site is built with. |
 
 ## Where it meets the frontend
 

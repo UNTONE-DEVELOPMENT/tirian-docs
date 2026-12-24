@@ -87,17 +87,28 @@ It prints where it's called. Partials only see what they're given, and a missing
 return View::Partial("PostEditor", id: null);
 ```
 
+When two routes are exactly the same page, skip the partial and include the other view:
+
+```php
+// site/Routes/Views/Medals/Index.php
+return include __DIR__ . "/{medal}.php";
+```
+
+The included view can't have a `<$route ... $>` header, it would end up on the page. `View::$name` stays the first view's, so give them the same script with `View::Script()`.
+
 Partials can call `View::Layout()` and `Embed` like a view can. They can't have a `<$route ... $>` header, that stays in the view.
 
 ## Embeds and head tags
 
-`View::EmbedTags()` prints the title, description and banner tags set with `Embed`, plus the CSRF meta tag when the Session plugin is on (the frontend request helper sends it for you).
+`View::EmbedTags()` prints the title, description and banner tags set with `Embed`, plus the CSRF meta tag when the Session plugin is on (the frontend request helper sends it for you) and what [`HasPermission`](../Permissions.md#in-js) needs.
 
 ```php
 Embed::SetTitle("Notes");
 Embed::SetDescription("Your notes");
 Embed::SetBannerImage("/banner.png");
 ```
+
+`Embed::Title()` is for the `<title>` tag. `Embed::SetTitleFormat("{title} - My site")` in `boot.php` puts the site's name behind every title, and pages without one get just the site's name.
 
 There's also `SetImage`, `SetUrl`, `SetType` and `SetSiteName`. Relative image urls are made absolute using `URL` from `.env`.
 
@@ -112,7 +123,27 @@ There's also `SetImage`, `SetUrl`, `SetType` and `SetSiteName`. Relative image u
 | `site/Routes/Views/Item.{id}.php` | `frontend/src/JS/Views/Item.id.js` |
 | `site/Routes/Views/Wiki/{path*}.php` | `frontend/src/JS/Views/Wiki.path.js` |
 
+When several views share a script, call `View::Script("Blog")` in the view or its layout, before `View::Asset()`.
+
 `View::$name` holds the current view's name, from where its file sits (`Index`, `Blog.Archive`, `Item.{id}`). Pass a name to `View::Asset("other")` to load a different view's bundle. More on the scripts themselves in [Frontend](../../Frontend/Index.md#page-scripts).
+
+## Data for the page's JS
+
+`View::PageData()` hands data to the page's script:
+
+```php
+View::PageData("folder", ["ID" => $folder["ID"], "Name" => $folder["Name"]]);
+```
+
+```js
+import { PageData } from "tirian";
+
+const folder = PageData("folder");
+```
+
+It prints a `<script type="application/json">` where it's called, with anything that could break out of it escaped. Everything in it is readable in the page's source, so only send what the visitor may see.
+
+Call it in a layout for things every page needs, like the logged in user. A layout and a view can't use the same key, that throws an error. An empty PHP array is `[]` in JS, use `(object)[]` for `{}`.
 
 ## Ending a request early
 
@@ -152,8 +183,10 @@ The props are passed to the component as JSON. See [Islands](../../Frontend/Isla
 | `View::Partial($name, ...$args)` | Draws `site/Routes/Partials/$name.php` and returns what it returns. |
 | `View::$currentContent` | The inner content, inside a layout. |
 | `View::$name` | Name of the running view. |
+| `View::PageData($key, $data)` | Data for the page's JS. |
+| `View::Script($name)` | The script to use instead of the view's own. |
 | `View::Asset($name = null)` | Bundle tags for a view, the current one by default. |
-| `View::EmbedTags()` | Embed and CSRF meta tags. |
+| `View::EmbedTags()` | Embed and CSRF meta tags, and the visitor's permissions for JS. |
 | `View::Redirect($url, $code = 302)` | Redirects and stops the view. |
 | `View::Status($code)` | Renders the status page for a code. |
 | `View::Island($type, $name, $props = [], $className = "")` | Outputs an island for `$type` (`react`, `svelte`). |

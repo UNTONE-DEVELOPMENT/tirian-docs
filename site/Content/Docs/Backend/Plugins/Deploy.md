@@ -39,6 +39,22 @@ Sites with [services](../Services/Index.md) install the services' packages on th
 
 Read the log with `./harmony deploy:log`, or `./harmony deploy:log 200` for more lines.
 
+### The first time on a server
+
+```bash
+git clone https://github.com/me/my-site /var/www/my-site
+cd /var/www/my-site
+cp .env.example .env    # and fill it in
+composer install --no-dev
+./harmony deploy
+```
+
+After that:
+
+- For nginx, include `vendor/tirian/framework/nginx/site.conf` in the site's server block. Copy it first, the root and the PHP socket in it have to be changed.
+- PHP has to be able to write to `storage/`.
+- `./harmony cron:units` prints what runs the [tasks](../../Guide/Harmony/Tasks.md#scheduling), and `./harmony services:units` does the same for [services](../Services/Index.md#running-them).
+
 ### Migrations during a deploy
 
 If there are pending migrations, the site goes into [maintenance mode](../../Guide/Harmony/Maintenance.md) while they run and comes out when they're done. With nothing pending, only database views are synced and the site stays up. If there's no database configured, this step is skipped.

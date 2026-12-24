@@ -52,6 +52,8 @@ An [alert](../Backend/Routing/Api.md#alerts) in a response is dealt with before 
 
 "Stops" means a `RequestError` is thrown with `shown: true`. Its `message` is the alert.
 
+Without an `alert`, these messages still count as one: `backend_error`, `no_permission`, `rate_limited` and `maintenance`. Use another message for something the page handles itself.
+
 `Requests.OnAlert()` runs your own code for an alert. It works for your own alerts, and replaces what's built in for the others:
 
 ```js
@@ -121,6 +123,7 @@ Hooks change every request, or one request through `options.hooks`. Each `Hook()
 | Hook | Gets | Used for |
 | --- | --- | --- |
 | `request` | `req` | Changing `req.url`, `req.body` or `req.headers` before sending. |
+| `received` | `resp` | Watching what comes back: `resp.status`, `resp.data` and `resp.req`. Runs for every answer, also the ones a `response` hook sends again. |
 | `response` | `resp, ctx` | Looking at the answer. Return `ctx.Retry(extraData)` to send it again with extra data, up to two times. |
 | `cacheKey` | `key, info` | Changing the key `DoRequestCache` uses. |
 

@@ -9,7 +9,7 @@ The Session plugin keeps track of who's logged in. That's all it does: it stores
 $app->Enable(Session::class);
 ```
 
-It adds the `System_Sessions` table, so run `./harmony db:migrate` after enabling it.
+It adds the `Tirian_Sessions` table, so run `./harmony db:migrate` after enabling it.
 
 ## Using it
 
@@ -95,7 +95,7 @@ Each account has its own CSRF token, so reload the page after switching.
 
 ## Where someone is logged in
 
-`Session::Devices()` lists every session of the active user, on any device, last used first. Each has an `ID`, `IP`, `UserAgent`, `Date`, `LastUsed` and `Current` (the one being used right now). Log one of them out with its `ID`:
+`Session::Devices()` lists every session of the active user, on any device, last used first. Each has an `ID`, `IP`, `User_Agent`, `Date`, `Last_Used` and `Current` (the one being used right now). Log one of them out with its `ID`:
 
 ```php
 Session::RevokeDevice($id);
@@ -148,11 +148,11 @@ Only plain local paths are kept, never another site and never `/login`, `/oauth`
 | `max_accounts` | `1` | How many accounts one browser can be logged into. |
 | `read_cookie` | | For moving an older site over without logging everyone out. Called with the cookie when it isn't in Tirian's format, returns a list of session keys with the active one first. |
 
-For `read_cookie` to work, the old sessions have to be in `System_Sessions` with `Key` set to the SHA-256 of the old key. Old keys have to be 64 letters and numbers. The cookie is rewritten in the new format the first time it's used.
+For `read_cookie` to work, the old sessions have to be in `Tirian_Sessions` with `Key` set to the SHA-256 of the old key. Old keys have to be 64 letters and numbers. The cookie is rewritten in the new format the first time it's used.
 
 ## Storage
 
-Sessions are rows in `System_Sessions`. The key in the cookie is random and only its SHA-256 hash is stored, so a leaked database can't be used to log in. Each row also has the IP, user agent and dates. Expired rows are cleaned up now and then when someone logs in.
+Sessions are rows in `Tirian_Sessions`. The key in the cookie is random and only its SHA-256 hash is stored, so a leaked database can't be used to log in. Each row also has the IP, user agent and dates. Expired rows are cleaned up now and then when someone logs in.
 
 The cookie is `HttpOnly`, `SameSite=Lax`, and `Secure` when the site runs on https.
 

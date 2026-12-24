@@ -16,6 +16,9 @@ The UI pieces in Tirian are small and unstyled beyond the base CSS, so they fit 
 | [Orderable lists](OrderableLists.md) | Lists you reorder by dragging. |
 | [Lightbox](Lightbox.md) | Full screen images. |
 | [Image drag area and cropping](ImageDragArea.md) | Picking files, with previews and a crop popup. |
+| [Pagination](Pagination.md) | Page buttons that stay in the url. |
+| [Bug and feedback reporter](Feedback.md) | Picking a part of the page and reporting on it. |
+| [Markdown editor](TextEditor.md) | A text field with a toolbar and a preview. |
 
 The ones you use from JS are in `tirian/ui`:
 
@@ -24,3 +27,20 @@ import { PushToast, Overlay, Modal } from "tirian/ui";
 ```
 
 The ones that work from attributes or a class, like tabs and tooltips, are started by [`StartTirian()`](../Index.md#starttirian).
+
+## Elements added later
+
+`OnPageChange` is for your own things that work from attributes. It runs right away, and again every time something is added to the page:
+
+```js
+import { OnPageChange } from "tirian/ui";
+
+OnPageChange(() => {
+    for (const el of document.querySelectorAll("[copy]:not([copy-ready])")) {
+        el.setAttribute("copy-ready", "");
+        el.addEventListener("click", () => Copy(el));
+    }
+});
+```
+
+It runs a lot, so mark what you've already done.

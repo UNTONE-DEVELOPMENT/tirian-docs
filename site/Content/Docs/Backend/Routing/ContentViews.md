@@ -93,13 +93,19 @@ Nothing makes the files markdown. The wrapper decides what the text is, so the s
 
 ## Markdown
 
-`Markdown::Parse($text)` renders GitHub flavoured markdown: tables, task lists, strikethrough and autolinks. Every heading gets an id and a `#` link after it, so you can link to `/routing/views#layouts`. HTML in the markdown is kept, except tags GitHub also blocks like `<script>`, `<iframe>` and `<style>`, which are escaped. Unsafe links (`javascript:` and the like) are dropped.
+`Markdown::Parse($text)` renders GitHub flavoured markdown: tables, task lists, strikethrough and autolinks, plus footnotes and definition lists. Every heading gets an id and a `#` link after it, so you can link to `/routing/views#layouts`. HTML in the markdown is kept, except tags GitHub also blocks like `<script>`, `<iframe>` and `<style>`, which are escaped. Unsafe links (`javascript:` and the like) are dropped.
 
-Pass `false` as the second argument to leave out the ids and `#` links: `Markdown::Parse($text, false)`.
+Pass `false` as the second argument to leave out the ids and `#` links: `Markdown::Parse($text, false)`. A single new line is normally just a space, pass `true` as the third argument to turn each one into a `<br>`: `Markdown::Parse($text, false, true)`.
+
+For text your users wrote, pass `true` as the fourth argument. All HTML is taken out instead of kept: `Markdown::Parse($text, false, true, true)`.
+
+### Links between pages
+
+Link to another page by its file, relative to the one you're in: `[Sessions](../Plugins/Session.md#csrf)`. `Markdown::Parse()` turns it into that page's url, so links keep working when the folder is mounted somewhere else.
 
 ## Navigation
 
-`Content::Pages($prefix = "/")` lists every page under a prefix, sorted by `order` then path. Each entry has `path`, `file`, `title`, `order` and `meta`, plus `folder` (the file's folder inside the content folder, empty at the top) and `index` (whether it's an `Index` file). The docs build their tabs, sidebar and previous and next links from it, so a new file shows up on its own.
+`Content::Pages($prefix = "/")` lists every page under a prefix, sorted by `order` then path. Each entry has `path`, `file`, `title`, `order` and `meta`, plus `prefix` (where its folder is mounted), `folder` (the file's folder inside the content folder, empty at the top) and `index` (whether it's an `Index` file). The docs build their tabs, sidebar and previous and next links from it, so a new file shows up on its own.
 
 ```php
 foreach (Content::Pages("/blog") as $page) {

@@ -39,7 +39,11 @@ Since `boot.php` is shared by the web and Harmony, enabled plugins are there for
 | [Mail](Mail.md) | `mail` | Sends mail over SMTP. |
 | [Admin](Admin.md) | `admin` | `/tirian/admin`, with tasks, services and maintenance mode. |
 | [ErrorCollector](ErrorCollector.md) | `errorcollector` | Saves PHP, JavaScript, task and service errors, and posts them in Discord. |
+| [Page router](PageRouter.md) | `pagerouter` | Links swap the page without reloading, the layout around it stays. |
 | [HealthCheck](HealthCheck.md) | `healthcheck` | Says so in Discord when a service, cron, the database or the homepage goes down. |
+| [Roles](Roles.md) | `roles` | Roles for users, and the [permissions](../Permissions.md) that come with them. |
+| [Translations](Translations.md) | `translations` | The site in more than one language, from `.po` files, in PHP and JS. |
+| [WeblateConnector](WeblateConnector.md) | `weblateconnector` | A translate page next to Weblate, account linking, translator credits and uploading text from the database. |
 
 ## Options
 
@@ -90,3 +94,9 @@ This is for working on the framework itself, sites don't write plugins. A plugin
 | `Key(...)` | Defines a config key, same arguments as [app config](../../Guide/Configuration.md#key). |
 | `AddRoot($registry, $path, $namespace)` | Adds a folder of views, partials, route extensions, migrations, [services](../Services/Index.md) and so on. |
 | `static Instance()` | The enabled instance, throws when the plugin is off. |
+
+A plugin that stores data has a [data controller](../Routing/Api.md#where-the-queries-go) in its own `DataControllers/` folder, added with `AddRoot()`. The queries go in there, with a `ScrubUser` when there are user ids in the table. The plugin's class is for setting things up and for what sites call.
+
+Start its name with `Tirian`, like `TirianSessions`. A site's data controller with the same name would replace it.
+
+List the plugin's tables with `Migrations::OwnTables(["Tirian_Sessions"])` in `Register()`, so `db:generate` leaves them out of a site's migrations.

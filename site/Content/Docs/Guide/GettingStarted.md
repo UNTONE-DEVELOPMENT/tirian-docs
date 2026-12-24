@@ -55,11 +55,16 @@ site/                    everything Tirian reads, Site\ namespace
   Tasks/                 background and one off tasks
   Commands/              harmony commands
   Services/              long running bun processes, see Services
+  Translations/          .po files, see Translations
+  Tests/                 browser tests, see Testing
+  AppConfig.php          the site's own config keys
 frontend/                vite and the tirian package
 package.json             the bun workspace list, written by harmony install
 bun.lock                 one lockfile for the frontend and every service
 .github/workflows/       a deploy workflow
 ```
+
+`Services/`, `Translations/`, `Tests/` and `AppConfig.php` aren't made for you, add them when you need them.
 
 The rule is simple: if it's in `site/`, Tirian picks it up by where it sits. If it's in `app/`, it's yours, and nothing happens to it unless your code uses it. Files and folders inside both are PascalCase.
 
@@ -73,7 +78,7 @@ The rule is simple: if it's in `site/`, Tirian picks it up by where it sits. If 
 
 This starts PHP's built in server on `http://127.0.0.1:8900` and a Vite watch build, and reloads the browser when something changes. Pass a port to use another one (`./harmony dev 9000`), or set it per project with `dev.port` in `tirian.json`.
 
-Dev builds the same files production uses, so what you see locally is what gets deployed. Adding a new page script under `frontend/src/JS/Views/` restarts Vite on its own.
+Dev builds the same files production uses, so what you see locally is what gets deployed. Every build's time or error is printed, and if the first one fails, `dev` keeps watching. Adding a new page script under `frontend/src/JS/Views/` restarts Vite on its own.
 
 ## Working on the framework
 
@@ -85,9 +90,11 @@ While you're changing the framework itself, link a site to your local checkout:
 ./harmony framework:unlink
 ```
 
-`framework:link` swaps `vendor/tirian/framework` for a symlink to the checkout. `composer.json` and `composer.lock` don't change, so deploys still install the released version. `framework:unlink` removes the link and runs `composer install` to put the locked version back.
+`framework:link` swaps `vendor/tirian/framework` for a symlink to the checkout. `composer.json` and `composer.lock` don't change, so deploys still install the released version. `framework:unlink` removes the link and runs `composer install` to put the locked version back. Both finish with a `bun install --no-save`, since the checkout and the installed version each have their own `node_modules`.
 
-To move a site onto a new framework release, push the framework's tag, then run `./harmony framework:update` in the site. It finds the newest tag, points `composer.json` and `composer.lock` at it, runs `./harmony install` against the released version so `bun.lock` matches it, and keeps the link if there is one. Commit `composer.json`, `composer.lock`, `package.json` and `bun.lock`, then deploy as usual.
+To move a site onto a new framework release, push the framework's tag, then run `./harmony framework:update` in the site. It finds the newest tag, points `composer.json` and `composer.lock` at it, runs `./harmony install` against the released version so `bun.lock` matches it, and keeps the link if there is one, installing the checkout's packages without touching `bun.lock`. Commit `composer.json`, `composer.lock`, `package.json` and `bun.lock`, then deploy as usual.
+
+All three run before `boot.php` enables any plugins, so they work when it uses one the installed framework doesn't have yet.
 
 While linked, `./harmony` and `./harmony dev` say which checkout they're using. If the checkout needs a composer package the site doesn't have yet, `framework:link` tells you which.
 

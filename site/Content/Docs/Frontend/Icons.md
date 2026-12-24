@@ -73,7 +73,7 @@ import { TirianIcons } from "tirian";
 TirianIcons.close = "ph ph-x";
 ```
 
-They are `close`, `search`, `zoom-in`, `zoom-out`, `previous`, `next`, `loading`, `image`, `video`, `audio` and `upload`. `D2.TirianIcon("close")` makes one, and in html it's `<i class="tirian-close">`. Changing `TirianIcons` doesn't change the ones written in html.
+They are `close`, `search`, `zoom-in`, `zoom-out`, `previous`, `next`, `loading`, `image`, `video`, `audio`, `upload`, `dev`, `server`, `computer`, `warning` and `admin`. `D2.TirianIcon("close")` makes one, and in html it's `<i class="tirian-close">`. Changing `TirianIcons` doesn't change the ones written in html.
 
 ## Brand icons
 

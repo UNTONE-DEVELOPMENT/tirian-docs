@@ -20,6 +20,9 @@ It needs the `memcached` or `memcache` PHP extension, either works.
 | --- | --- | --- |
 | `MEMCACHE_HOST` | string | `127.0.0.1` |
 | `MEMCACHE_PORT` | int | `11211` |
+| `MEMCACHE_PREFIX` | string | the `name` in `tirian.json` |
+
+The prefix keeps sites on the same memcache apart. Set it when you run the same site more than once on a server, like production and staging, so each copy has its own cache. Servers that should share a cache and rate limits need the same one.
 
 ## When memcache is down
 
@@ -41,6 +44,16 @@ Memcache::Delete("homepage_stats");
 ```
 
 `Get` returns `false` on a miss. Keys can be any string, they're hashed before they reach memcache, so spaces and long keys are fine.
+
+Most of the time you want `Layer`, which gives you what's cached or runs the function and keeps what it returns:
+
+```php
+$user = Memcache::Layer("user_" . $id, function () use ($id) {
+    return Api::User($id);
+}, 3600);
+```
+
+It isn't kept when the function returns `null`, so something that failed is tried again next time. With the plugin off the function always runs, so you don't have to check for that.
 
 ## Without it
 

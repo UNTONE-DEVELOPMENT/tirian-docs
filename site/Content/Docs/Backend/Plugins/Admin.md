@@ -28,7 +28,7 @@ class AdminAccess extends AdminProvider
     function CanAccess()
     {
         $user = User::Current();
-        return $user !== null && $user["IsAdmin"] == 1;
+        return $user !== null && $user["Is_Admin"] == 1;
     }
 }
 ```

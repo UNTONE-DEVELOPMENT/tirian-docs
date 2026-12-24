@@ -49,6 +49,7 @@ A response that didn't work can have an `alert` too. It tells the frontend [requ
 | `message` | `Response::UserError()` | 200 |
 | `restricted` | `Response::Restricted()` | 200 |
 | `restricted` | the `sameOrigin` route key | 403 |
+| `restricted` | the `permission` route key | 403 |
 | `logged_out` | the `requireLogin` route key | 401 |
 | `page_expired` | the `csrf` route key | 403 |
 | `rate_limited` | the `rateLimit` route key | 429 |
@@ -66,7 +67,7 @@ Api files and data controller methods return whatever they want to send:
 | --- | --- |
 | an array | `success: true` with the array as `content` |
 | a `Response` | that response |
-| a string | sent as is, not wrapped |
+| a string | sent as is, not wrapped. Only from data controllers, an api file has to `echo` it |
 | nothing | whatever was echoed, as is |
 
 ```php
@@ -153,13 +154,13 @@ class Notes extends DataController
     #[API(method: 'GET', path: 'list', route: ['requireLogin'])]
     function List()
     {
-        return Connection::execSelect("SELECT ID, Body FROM Notes WHERE UserID = ?", "i", [Session::UserID()]);
+        return Connection::execSelect("SELECT ID, Body FROM Notes WHERE User_ID = ?", "i", [Session::UserID()]);
     }
 
     #[API(method: 'POST', path: '{id}/delete', route: ['requireLogin', 'sameOrigin', 'csrf'])]
     function Delete($id)
     {
-        Connection::execOperation("DELETE FROM Notes WHERE ID = ? AND UserID = ?", "ii", [$id, Session::UserID()]);
+        Connection::execOperation("DELETE FROM Notes WHERE ID = ? AND User_ID = ?", "ii", [$id, Session::UserID()]);
         return new Response(true);
     }
 }
@@ -170,6 +171,15 @@ That gives `GET /api/notes/list` and `POST /api/notes/{id}/delete`.
 ### Paths
 
 The class name becomes the start of the path, snake_cased like every other route: `Notes` is `/api/notes`, `PortfolioItem` is `/api/portfolio_item`. The attribute's `path` is added after it.
+
+Set `$path` on the class to start somewhere else, without the `/api`:
+
+```php
+class Notes extends DataController
+{
+    public static $path = "users/notes"; // /api/users/notes
+}
+```
 
 `{name}` parts in the path are passed to the method as arguments, in order. They're in `Routing::$arguments` too. `{name*}` at the end takes [the rest of the url](Index.md#the-rest-of-the-url).
 
@@ -199,6 +209,27 @@ csrf
 rateLimit 30, 60
 $>
 ```
+
+### Where the queries go
+
+If something has a table, it has a data controller, and the queries for that table live in there. That goes for [plugins](../Plugins/Index.md#how-a-plugin-is-built) too. Methods without `#[API]` are never routes, so other code can call them.
+
+### Scrubbing a user
+
+A controller with data that belongs to users can have a `ScrubUser`, which removes every mention of one:
+
+```php
+static function ScrubUser($userId)
+{
+    Connection::execOperation("DELETE FROM Notes WHERE User_ID = ?", "i", [$userId]);
+}
+```
+
+`./harmony user:scrub <user id>` calls it on every data controller, plugins included, so that user is like someone who's never been there. It only runs with `DEV=true`, and either everything goes or nothing does.
+
+Afterwards it lists every column ending in `User_ID` that still has the id in it, which is how you find a table you forgot. Some are fine to leave, like who got something first.
+
+Only the database can be rolled back, so if a `ScrubUser` deletes files too, do that last. It can't be a route, putting `#[API]` on it throws.
 
 ## Packed responses
 

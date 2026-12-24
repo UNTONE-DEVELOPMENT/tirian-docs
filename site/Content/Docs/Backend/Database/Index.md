@@ -25,7 +25,7 @@ The connection opens on the first query, is persistent, and uses `utf8mb4`. If t
 use Tirian\Database\Connection;
 
 $notes = Connection::execSelect(
-    "SELECT ID, Body FROM Notes WHERE UserID = ? ORDER BY ID DESC",
+    "SELECT ID, Body FROM Notes WHERE User_ID = ? ORDER BY ID DESC",
     "i",
     [Session::UserID()]
 );
@@ -50,13 +50,13 @@ The second argument is the mysqli type string, one letter per `?`: `i` int, `d` 
 
 ```php
 Connection::insert("Notes", [
-    "UserID" => Session::UserID(),
+    "User_ID" => Session::UserID(),
     "Body" => $body,
     "Date" => date("Y-m-d H:i:s"),
 ]);
 $id = Connection::getLastInsertId();
 
-Connection::execOperation("DELETE FROM Notes WHERE ID = ? AND UserID = ?", "ii", [$id, Session::UserID()]);
+Connection::execOperation("DELETE FROM Notes WHERE ID = ? AND User_ID = ?", "ii", [$id, Session::UserID()]);
 ```
 
 Streaming is for exports and tasks that walk big tables:
@@ -79,7 +79,7 @@ The parameter values are part of the cache key, so the same query with different
 
 ## Timings
 
-In dev every query shows up in the [debug panel](../../Guide/DebugPanel.md) with how long it took and the SQL.
+In dev every query shows up in the [dev menu](../../Guide/DebugPanel.md) with how long it took and the SQL.
 
 ## Next
 
