@@ -80,6 +80,20 @@ Save both files, then `systemctl daemon-reload && systemctl enable --now my-site
 
 If a task is still running when its next turn comes, that turn is skipped instead of running it twice. `cron` exits with `1` if any task failed.
 
+## On every deploy
+
+Set `$onDeploy` for things that have to match the code, like filling a table from files in the repository:
+
+```php
+public $onDeploy = true;
+```
+
+[`./harmony deploy`](../../Backend/Plugins/Deploy.md) runs all of them after the migrations, in alphabetical order. When one fails, the deploy fails too. A task can have a `$frequency` as well.
+
+If `cron` is already running one of them, the deploy waits up to 5 minutes for it to finish first. Sites without a database skip deploy tasks.
+
+`./harmony deploy:tasks` runs them by hand.
+
 ## More than once a minute
 
 `cron` only starts once a minute, so it skips tasks with a `$frequency` under 60. Those are run by `./harmony cron:fast`, which keeps running and checks every second:

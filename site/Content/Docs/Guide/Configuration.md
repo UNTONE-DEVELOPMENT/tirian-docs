@@ -155,6 +155,6 @@ The framework's database keys work like this: the older `DATABASE_HOSTNAME`, `DA
 | `plugins.<name>` | Settings for a plugin. Options passed to `$app->Enable()` win over these. See [Plugins](../Backend/Plugins/Index.md). |
 | `database.softDelete` | Tables that get soft delete views. See [Database views](../Backend/Database/Views.md). |
 | `artifact` | Extra paths to pack into the deploy build, next to `public/dist`. See [Deploy](../Backend/Plugins/Deploy.md). |
-| `after_deploy` | Shell commands to run at the end of a deploy. See [Deploy](../Backend/Plugins/Deploy.md). |
+| `after_deploy` | Shell commands to run at the end of a deploy, use a [deploy task](Harmony/Tasks.md#on-every-deploy) for PHP. See [Deploy](../Backend/Plugins/Deploy.md). |
 
 Read your own values with `Tirian\Config\Project::Json("some.dotted.path", $default)`.

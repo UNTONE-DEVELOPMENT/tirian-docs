@@ -32,5 +32,6 @@ Both return `true` when Discord took it, and never ping anyone. The page waits f
 | `e($value)` | Escapes text for html. It's there everywhere, without a `use`. |
 | `Tirian\Utils\Utils::ClientIP()` | The visitor's IP. Behind Cloudflare it's the real one, and visitors can't fake it with a header. |
 | `Tirian\Utils\Time::Ago($date)` | "3 hours ago", in English. In JS there's [D2](../Frontend/D2.md#time). |
+| `Tirian\Utils\Time::Element($date, $mode)` | A `<time>` that JS fills in like [`D2.TimeText`](../Frontend/D2.md#time). `$mode` is `relative` (the default) or `absolute`. |
 | `Tirian\Utils\Utils::GetStoragePath()` | The full path of `storage/`. |
 | `Tirian\Utils\Utils::GetRootPath()` | The full path of the site. |

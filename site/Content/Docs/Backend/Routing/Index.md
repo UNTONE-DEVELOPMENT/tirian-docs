@@ -4,7 +4,7 @@ order: 10
 description: How files become routes.
 ---
 
-There's no route table to write. Tirian builds the routes from the files in your site each request, from five places:
+There's no route table to write. Tirian builds the routes from the files in your site each request, from seven places:
 
 | Source | Method | Example file | Route |
 | --- | --- | --- | --- |
@@ -13,6 +13,8 @@ There's no route table to write. Tirian builds the routes from the files in your
 | [Data controllers](Api.md) | from the attribute | `site/DataControllers/Notes.php` | `/api/notes/...` |
 | [Content views](ContentViews.md) | GET, HEAD | `site/Content/Docs/Intro.md` | `/intro` |
 | Plugins | any | added in code | e.g. the deploy webhook |
+| [Service worker](../../Frontend/ServiceWorkers.md) | GET, HEAD | `frontend/src/sw.js` | `/sw.js` |
+| [Redirects](#redirects) | GET, HEAD | added in `boot.php` | `/home` |
 
 Run `./harmony routes` to list every route with its method, type, file and [route block](RouteBlocks.md) keys.
 
@@ -90,6 +92,33 @@ if ($post === null) {
     return 404;
 }
 ```
+
+## Redirects
+
+For addresses that moved, add a redirect in `boot.php`:
+
+```php
+use Tirian\Routing;
+
+Routing::AddRedirect("/home", "/");
+Routing::AddRedirect("/user/{id}", "/profiles/{id}", 301);
+```
+
+`{name}` parts are filled in, and the query string goes along. The status is 302 unless you give another one.
+
+When where to go has to be looked up, give it a function. It gets the `{name}` values in order and returns the url, or `null` for a 404:
+
+```php
+Routing::AddRedirect("/p/{key}", function ($key) {
+    $post = Blog::ByKey($key);
+    if ($post === null) {
+        return null;
+    }
+    return "/blog/" . rawurlencode($post["Slug"]);
+});
+```
+
+A function has to add the query string itself. If a view has the same route, the view wins.
 
 ## Conflicts
 

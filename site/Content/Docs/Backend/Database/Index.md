@@ -41,6 +41,7 @@ The second argument is the mysqli type string, one letter per `?`: `i` int, `d` 
 | --- | --- |
 | `execSelect($query, $types, $values, $cacheKey = "", $cacheLength = 0)` | Rows as an array of associative arrays. |
 | `execSimpleSelect($query, $cacheKey = "", $cacheLength = 0)` | The same with no parameters. |
+| `advExecSelect($query, $params, $cacheKey = "", $cacheLength = 0)` | The same with names instead of `?`, see [below](#names-instead-of-). |
 | `execSelectStream($query, $types, $values, $callback)` | Calls `$callback($row)` for each row without loading them all. Return `false` to stop. |
 | `execOperation($query, $types, $values)` | `INSERT`, `UPDATE`, `DELETE` and so on. |
 | `execSimpleOperation($query)` | The same with no parameters. |
@@ -66,6 +67,19 @@ Connection::execSelectStream("SELECT * FROM Logs", "", [], function ($row) {
     fwrite(STDOUT, json_encode($row) . "\n");
 });
 ```
+
+### Names instead of ?
+
+When a query is put together from pieces, keeping the `?` in the right order gets hard. `advExecSelect` takes names, in any order and as often as you like:
+
+```php
+$notes = Connection::advExecSelect(
+    "SELECT * FROM Notes WHERE User_ID = :user AND (Creator = :user OR Status = :status)",
+    [":status" => 2, ":user" => Session::UserID()]
+);
+```
+
+Types are worked out from the values, so turn numbers from a request into an `(int)` first.
 
 ## Caching
 

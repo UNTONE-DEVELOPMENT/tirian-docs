@@ -44,11 +44,20 @@ OAUTH_UNTONE_URL=https://untone.org
 
 | Route | What it does |
 | --- | --- |
-| `/login` | Sends the visitor to the provider. `/login?next=/somewhere` comes back to that page. |
+| `/login` | Sends the visitor to the provider, and back to the page they were on afterwards. `/login?next=/somewhere` goes there instead. |
 | `/oauth` | Where the provider sends them back. Logs them in and redirects. |
 | `/logout` | Logs out and goes to `/`. |
 
 `/login` and `/oauth` are rate limited to 30 requests a minute. If someone opens `/login` on a host other than the one in `URL`, they're moved to the right one first, so the login cookie survives the trip.
+
+## Going back to the last page
+
+Every page that's shown is remembered in the `last_path` cookie until the browser closes, so a plain link to `/login` is enough. These don't count:
+
+- views without a layout, like a sitemap or a fragment
+- error pages, and pages in an iframe
+- the page where people sign up, with the [Registration](Registration.md) plugin
+- pages with [`cache`](../Routing/RouteBlocks.md#built-in-keys) or `noSession`, since a cookie would get in the way of caching them
 
 ## on_login
 
@@ -102,10 +111,12 @@ What it returns decides what happens next:
 
 | Return | Result |
 | --- | --- |
-| a user id | Logged in, sent to the remembered page or `/`. |
+| a user id | Logged in, sent to the last page or `/`. |
 | `null` or `false` | Not logged in, a plain "Login failed" page. |
 | a `ViewStop` | That's sent instead, e.g. a redirect to a "you're banned" page. |
 | a `Response` | Sent as JSON. |
+
+When new people have to pick a handle or something like that first, use the [Registration](Registration.md) plugin.
 
 ## When it goes wrong
 

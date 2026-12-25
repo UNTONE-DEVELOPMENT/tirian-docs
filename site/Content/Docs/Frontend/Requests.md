@@ -25,12 +25,20 @@ if (response.success === true) {
 | has an `alert` | See [alerts](#alerts). |
 | HTTP 5xx without JSON | The same as a `system_error` alert. |
 | HTTP 413 | A toast saying the file is too big. Throws a `RequestError`. |
-| any other HTTP 4xx or 5xx | Throws a `RequestError` with `status` and `body`, no toast. |
+| any other HTTP 4xx or 5xx | A toast with the response's `message`, or what the status means and the path if it has none. Throws a `RequestError` with `status` and `body`. |
+| the network fails | A toast saying the server couldn't be reached. Throws a `RequestError` with the original error as `cause`. |
+| the request is aborted | Throws the `AbortError`, no toast. |
 | anything else | Returned. |
 
 So in practice you check `success === true` and leave the rest alone.
 
-If you catch a `RequestError` and show your own message, check `error.shown` first. It's `true` when a toast already went up for it.
+Every failed request gets a toast, so nothing fails silently if you don't catch it. If you catch a `RequestError` and show your own message, check `error.shown` first. It's `true` when the visitor has already been told.
+
+A response with `success` false and no `alert` is yours to deal with, there's no toast for it (unless it has an HTTP error status).
+
+The same text isn't shown twice while its toast is still up. Network toasts are also skipped while the page is being left, since browsers abort running requests then.
+
+For background requests, pass `{ toast: false }`. Nothing is shown for them, alerts included, and `error.shown` is `false`. Your `OnAlert` handlers still run.
 
 - **Packed lists.** [Packed responses](../Backend/Routing/Api.md#packed-responses) are unpacked back into normal arrays of objects.
 - **Non-JSON answers** are returned as a string.
@@ -50,7 +58,7 @@ An [alert](../Backend/Routing/Api.md#alerts) in a response is dealt with before 
 | `message` | A toast showing `message`. | carries on |
 | anything else | A toast showing `message`. | stops |
 
-"Stops" means a `RequestError` is thrown with `shown: true`. Its `message` is the alert.
+"Stops" means a `RequestError` is thrown with `shown: true` (`false` with `toast: false`). Its `message` is the alert.
 
 Without an `alert`, these messages still count as one: `backend_error`, `no_permission`, `rate_limited` and `maintenance`. Use another message for something the page handles itself.
 
@@ -77,7 +85,7 @@ The old `success: -1` and `success: -2` still work, as `system_error` and `messa
 | `DoRequestWithFile(method, url, data, options)` | Sends `data` as `multipart/form-data`, for `File` and `Blob` values. |
 | `DoRequestCache(method, url, data, ttl, options)` | Cached for `ttl` seconds (5 by default) in IndexedDB, only when `success` is `true`. Identical requests in flight at the same time share one. |
 | `BustCache(method, url, data, options)` | Drops a cached response. |
-| `UploadToSignedUrl(url, file, contentType, onProgress)` | Uploads a file with a `PUT` to a presigned bucket url. |
+| `UploadToSignedUrl(url, file, contentType, onProgress, options)` | Uploads a file with a `PUT` to a presigned bucket url. Fails with the same toasts, `toast` is its only option. |
 
 For `GET` requests, put parameters in the url and pass `null` as the data.
 
@@ -90,6 +98,7 @@ For `GET` requests, put parameters in the url and pass `null` as the data.
 | `retries` | How many times to retry when the network fails. 0 by default. |
 | `onProgress` | `(fraction, event)` upload progress, from 0 to 1. |
 | `csrf` | `false` to skip the CSRF header. |
+| `toast` | `false` for no toast when it fails, for background requests. |
 | `hooks` | Hooks for this request only, see below. |
 
 ```js
@@ -108,7 +117,7 @@ If the page has an element with `id="request-loader"`, the `loader-hidden` class
 
 ### Texts
 
-The toast texts are in `Requests.strings`, the default text of an alert is under its name:
+The toast texts are in `Requests.strings`, the default text of an alert is under its name. `http_error` is the one for HTTP errors without a message, with `{label}` and `{url}` filled in, and `network_error` is for when the server can't be reached:
 
 ```js
 import { Requests } from "tirian";

@@ -51,7 +51,7 @@ English is always there. The plugin knows the names and flags of the others, so 
 | `experimental` | Has to be picked by hand, it's never chosen from the browser's languages. |
 | `hidden` | Should be left out of the picker, and is never chosen either. It still works for someone who already has it. |
 
-The list is in `Languages.php` in the plugin, add new ones there. In dev there's also a language called Debug, which swaps every word and puts the string's id in front. Anything still in English isn't translatable yet.
+It knows about 270 languages, regional ones like `fr_CA` included, with the same codes as Weblate. The list is in `Languages.php` in the plugin, add missing ones there. Constructed languages and a few others without a country have the flag `xx`. In dev there's also a language called Debug, which swaps every word and puts the string's id in front. Anything still in English isn't translatable yet.
 
 A visitor gets the language in their `lang` cookie, then the best match for their browser, then English.
 
@@ -139,7 +139,21 @@ Give the files a repository of their own if Weblate pushes to it, and add that a
 git submodule add https://github.com/you/your-lang site/Translations
 ```
 
-The `Tirian.UpdateTranslations` [task](../../Guide/Harmony/Tasks.md) then pulls and compiles it every hour. If the files are part of the site's repository it only compiles them.
+The `Tirian.UpdateTranslations` [task](../../Guide/Harmony/Tasks.md) then pulls and compiles it every hour, and on every deploy. If the files are part of the site's repository it only compiles them.
+
+### New strings on every push
+
+With the files in a repository of their own on GitHub, a workflow can send new strings there, so translators can start before a release:
+
+```bash
+./harmony translations:workflow   # writes .github/workflows/translations.yml
+```
+
+It runs `./harmony translations:push` on every push to `main`. That extracts the strings, and commits `messages.pot` to the translations when something other than its date changed.
+
+It won't replace a `translations.yml` that's already there, delete the old one first to get a new one.
+
+The workflow needs a `LANG_REPO_TOKEN` secret in the site's repository, a token that can write to the translations' repository. The file is yours after that, the name the commits are made with is at the bottom.
 
 ## Text from the database
 
@@ -165,7 +179,7 @@ One url has every language, so pages send `Vary: Cookie, Accept-Language`. Cloud
 | `languages` | `[]` | The languages next to English. |
 | `flags` | `/assets/flags/4x3/` | Where the flag svgs are. |
 | `folder` | `site/Translations` | Where the `.po` files are. |
-| `branch` | `main` | What the hourly task pulls. |
+| `branch` | `main` | The branch of the translations' repository, for pulling and for `translations:push`. |
 
 ## Reference
 

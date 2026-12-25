@@ -98,6 +98,8 @@ Only with the [Translations plugin](../../Backend/Plugins/Translations.md).
 | --- | --- |
 | `translations:extract` | Writes `messages.pot` from every string in PHP and JS. |
 | `translations:compile` | Turns the `.po` files into what the site reads. |
+| `translations:push` | Extracts, then pushes `messages.pot` to the translations' own repository. |
+| `translations:workflow` | Writes a GitHub workflow that does that on every push to `main`. |
 
 ### Deploys and maintenance
 
@@ -106,6 +108,7 @@ Only with the [Translations plugin](../../Backend/Plugins/Translations.md).
 | `tag <version> [--no-test]` | Makes a git tag. Runs the tests first with `TEST_BEFORE_TAG=true`. |
 | `deploy [tag]` | Deploys the newest tag, or the one given. See [Deploy](../../Backend/Plugins/Deploy.md). |
 | `deploy:log [lines]` | Shows the end of the deploy log. |
+| `deploy:tasks` | Runs every [deploy task](Tasks.md#on-every-deploy), deploys do this by themselves. |
 | `down [seconds]` | Turns [maintenance mode](Maintenance.md) on. |
 | `up` | Turns it off. |
 

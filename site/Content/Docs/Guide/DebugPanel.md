@@ -3,7 +3,7 @@ title: Dev menu
 order: 3
 ---
 
-With `DEV=true`, `StartTirian()` puts a small round button in the bottom left of every page. It opens a menu:
+With `DEV=true`, `tirian.Start()` puts a small round button in the bottom left of every page. It opens a menu:
 
 | Button | |
 | --- | --- |
@@ -66,7 +66,7 @@ AddDevTool("theme-builder", {
 });
 ```
 
-Call it before `StartTirian()`. Outside dev it does nothing.
+Call it before `tirian.Start()`. Outside dev it does nothing.
 
 | Key | |
 | --- | --- |

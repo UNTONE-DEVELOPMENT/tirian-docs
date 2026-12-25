@@ -100,7 +100,7 @@ Partials can call `View::Layout()` and `Embed` like a view can. They can't have 
 
 ## Embeds and head tags
 
-`View::EmbedTags()` prints the title, description and banner tags set with `Embed`, plus the CSRF meta tag when the Session plugin is on (the frontend request helper sends it for you) and what [`HasPermission`](../Permissions.md#in-js) needs.
+`View::EmbedTags()` prints the description, keywords and link preview tags set with `Embed`, plus the CSRF meta tag when the Session plugin is on (the frontend request helper sends it for you) and what [`HasPermission`](../Permissions.md#in-js) needs.
 
 ```php
 Embed::SetTitle("Notes");
@@ -110,7 +110,21 @@ Embed::SetBannerImage("/banner.png");
 
 `Embed::Title()` is for the `<title>` tag. `Embed::SetTitleFormat("{title} - My site")` in `boot.php` puts the site's name behind every title, and pages without one get just the site's name.
 
-There's also `SetImage`, `SetUrl`, `SetType` and `SetSiteName`. Relative image urls are made absolute using `URL` from `.env`.
+| Name | What it does |
+| --- | --- |
+| `Embed::SetTitle($title)` | The page's title. |
+| `Embed::SetDescription($text)` | The description, HTML tags are taken out. |
+| `Embed::AddTags("notes,writing")` | Adds keywords. Call it in the layout for ones every page has. The title is added by itself. |
+| `Embed::SetImage($url, $width = null, $height = null)` | A small image next to the text. |
+| `Embed::SetBannerImage($url, $width = null, $height = null)` | A wide image, it wins over the small one. |
+| `Embed::SetImageAlt($text)` | Describes the image. |
+| `Embed::$largeImage = true` | Shows a `SetImage` one large too. |
+| `Embed::SetArticle($published, $author, $section, $tags)` | For posts. The date looks like `2026-12-24T12:00:00Z`, the tags are separated by commas. |
+| `Embed::$ld = [...]` | [Structured data](https://schema.org) for search engines, printed as JSON. |
+| `Embed::$locale` | `en_GB` by default. |
+| `Embed::SetUrl($url)`, `SetType($type)`, `SetSiteName($name)` | The rest of the preview. |
+
+Relative image urls are made absolute using `URL` from `.env`. The layout only has to print the `<title>`, don't add a description or keywords tag to it.
 
 ## Page scripts
 

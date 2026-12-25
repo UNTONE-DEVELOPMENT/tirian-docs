@@ -29,7 +29,7 @@ use Tirian\Plugins\PageRouter\PageRouter;
 
 It makes a `<div class="page">` with the page in it, and that's the part that gets swapped. With layouts inside layouts, put it in the one that everything inside should change with. If that layout has a parent, call `View::Layout()` before `PageRouter::Content()`.
 
-Then rebuild the frontend, or restart `./harmony dev`. `StartTirian()` starts the router.
+Then rebuild the frontend, or restart `./harmony dev`. `tirian.Start()` starts the router.
 
 ## Which pages get swapped
 

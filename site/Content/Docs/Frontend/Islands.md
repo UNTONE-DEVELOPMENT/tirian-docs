@@ -27,7 +27,7 @@ bun add svelte
 bun add -d @sveltejs/vite-plugin-svelte
 ```
 
-Put components in `frontend/src/JS/Islands/`, as `.jsx`, `.tsx` or `.svelte`. [`StartTirian()`](Index.md#starttirian) finds and mounts them, there's nothing else to add. Restart `./harmony dev` after changing `tirian.json`.
+Put components in `frontend/src/JS/Islands/`, as `.jsx`, `.tsx` or `.svelte`. [`tirian.Start()`](Index.md#starting-tirian) finds and mounts them, there's nothing else to add. Restart `./harmony dev` after changing `tirian.json`.
 
 Each component is only downloaded on pages that use it. A framework that's not turned on in `tirian.json` isn't in the build at all.
 
@@ -83,49 +83,50 @@ The island renders as a `<react-island>` or `<svelte-island>` element. A third a
 
 ## Wrapping every island
 
-For React, to put every island inside the same providers (a theme, a store), pass `wrap`:
+For React, to put every island inside the same providers (a theme, a store), set `wrap`:
 
 ```js
 import { createElement } from "react";
-import { StartTirian } from "tirian";
+import { Tirian } from "tirian";
 import { ThemeProvider } from "./components/ThemeProvider.jsx";
 
-StartTirian({
-    react: {
-        wrap: (tree) => createElement(ThemeProvider, null, tree),
-    },
-});
+const tirian = new Tirian();
+tirian.react = {
+    wrap: (tree) => createElement(ThemeProvider, null, tree),
+};
+tirian.Start();
 ```
 
 `src/index.js` is plain JS, so use `createElement` here instead of JSX.
 
-For Svelte, pass `context` instead. Every island can read it with `getContext`:
+For Svelte, set `context` instead. Every island can read it with `getContext`:
 
 ```js
-import { StartTirian } from "tirian";
+import { Tirian } from "tirian";
 import { theme } from "./theme.svelte.js";
 
-StartTirian({
-    svelte: {
-        context: new Map([["theme", theme]]),
-    },
-});
+const tirian = new Tirian();
+tirian.svelte = {
+    context: new Map([["theme", theme]]),
+};
+tirian.Start();
 ```
 
 ## Islands in another folder
 
-Islands that aren't in `JS/Islands/` are mounted with `MountIslands`, next to `StartTirian()`. Both work together:
+Islands that aren't in `JS/Islands/` are mounted with `MountIslands`, next to `tirian.Start()`. Both work together:
 
 ```js
 // frontend/src/index.js
-import { StartTirian } from "tirian";
+import { Tirian } from "tirian";
 import { MountIslands } from "tirian/react";
 
-StartTirian();
+const tirian = new Tirian();
+tirian.Start();
 MountIslands(import.meta.glob("./Shop/Islands/**/*.jsx"));
 ```
 
-Svelte's is in `tirian/svelte`. It takes the same options as `StartTirian`, so `{ wrap }` or `{ context }`. Names are the path after the last `Islands/`, or the path from `src/index.js` when there's no folder called that.
+Svelte's is in `tirian/svelte`. It takes the same options as `tirian.react` and `tirian.svelte`, so `{ wrap }` or `{ context }`. Names are the path after the last `Islands/`, or the path from `src/index.js` when there's no folder called that.
 
 ## When something's wrong
 

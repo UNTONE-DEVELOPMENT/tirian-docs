@@ -9,7 +9,7 @@ Deploys are run by the server itself, and only when you start one. SSH in and, i
 ./harmony deploy
 ```
 
-That deploys the newest tag. Tags are compared as versions, so `0.10.0` counts as newer than `0.9.0`. To deploy a specific one, for example to roll back, give it:
+That deploys the newest tag. Tags are compared as versions, so `0.10.0` counts as newer than `0.9.0`. Tags without a `tirian.json` are skipped, so a site that moved to Tirian in the same repository can keep its old ones. To deploy a specific one, for example to roll back, give it:
 
 ```bash
 ./harmony deploy 0.9.0
@@ -18,12 +18,13 @@ That deploys the newest tag. Tags are compared as versions, so `0.10.0` counts a
 A deploy runs these steps, writing each one to `storage/deploy.log`:
 
 1. `git fetch --tags --force`
-2. `git checkout --force <tag>`, or `git pull --ff-only` when the repository has no tags
+2. `git checkout --force <tag>`, or `git pull --ff-only` when there's no tag to deploy
 3. `git submodule update --init --recursive`, if there are submodules
 4. `composer install --no-dev --optimize-autoloader`
 5. the frontend: downloaded from GitHub Actions with the Deploy plugin on, otherwise built on the server
 6. migrations, see below
-7. each command in `after_deploy` from `tirian.json`
+7. every [deploy task](../../Guide/Harmony/Tasks.md#on-every-deploy), if the site has a database
+8. each command in `after_deploy` from `tirian.json`, for things that aren't a task
 
 | Option | What it does |
 | --- | --- |
@@ -128,6 +129,6 @@ The artifact holds `public/dist`, plus any paths listed in `tirian.json` under `
 ```json
 {
     "artifact": ["public/generated"],
-    "after_deploy": ["php harmony task Single.WarmCache"]
+    "after_deploy": ["systemctl reload nginx"]
 }
 ```

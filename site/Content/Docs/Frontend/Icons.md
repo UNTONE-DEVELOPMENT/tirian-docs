@@ -31,10 +31,10 @@ D2.LucideIcon("heart");                     // always Lucide
 D2.BaseIcon("ph-fill ph-heart");            // the classes yourself
 ```
 
-The default is Lucide. `D2.IconButton`, `D2.IconOnlyButton` and `ModalIcon` use it as well. Change it in `index.js`, before `StartTirian()`:
+The default is Lucide. `D2.IconButton`, `D2.IconOnlyButton` and `ModalIcon` use it as well. Change it in `index.js`, before `tirian.Start()`:
 
 ```js
-import { D2, Icons, StartTirian } from "tirian";
+import { D2, Icons, Tirian } from "tirian";
 
 D2.IconDefault = Icons.Iconoir_Regular;
 ```
@@ -57,7 +57,7 @@ frontend/src/Icons/
 <i class="anthera-fox"></i>
 ```
 
-`StartTirian()` loads them, and `harmony dev` rebuilds the font when an svg changes. Restart it after making the `Icons` folder for the first time.
+`tirian.Start()` loads them, and `harmony dev` rebuilds the font when an svg changes. Restart it after making the `Icons` folder for the first time.
 
 Lines are turned into shapes, so an svg from Figma works as it is. Icons are one colour. White on top of another colour is cut out. Masks, clip paths and `<style>` tags in the svg are ignored.
 
@@ -73,7 +73,7 @@ import { TirianIcons } from "tirian";
 TirianIcons.close = "ph ph-x";
 ```
 
-They are `close`, `search`, `zoom-in`, `zoom-out`, `previous`, `next`, `loading`, `image`, `video`, `audio`, `upload`, `dev`, `server`, `computer`, `warning` and `admin`. `D2.TirianIcon("close")` makes one, and in html it's `<i class="tirian-close">`. Changing `TirianIcons` doesn't change the ones written in html.
+They are `close`, `search`, `zoom-in`, `zoom-out`, `previous`, `next`, `loading`, `image`, `video`, `audio`, `upload`, `dev`, `server`, `computer`, `warning`, `admin`, `info`, `success` and `error`. `D2.TirianIcon("close")` makes one, and in html it's `<i class="tirian-close">`. Changing `TirianIcons` doesn't change the ones written in html.
 
 ## Brand icons
 
@@ -83,7 +83,7 @@ Logos are the exception, those are svgs from [simple-icons](https://simpleicons.
 <i brand="github"></i>
 ```
 
-`StartTirian()` swaps the element for an inline `<svg class="brand-icon">`. In JS it's `D2.BrandIcon("github")`. Names are simple-icons slugs: lowercase letters and numbers, like `bluesky`, `lastdotfm`, `osu`. `simple-icon="github"` works too.
+`tirian.Start()` swaps the element for an inline `<svg class="brand-icon">`. In JS it's `D2.BrandIcon("github")`. Names are simple-icons slugs: lowercase letters and numbers, like `bluesky`, `lastdotfm`, `osu`. `simple-icon="github"` works too.
 
 They're as big as the text around them and the same colour. When you give them another size, do it for both, so the page doesn't jump when the svg arrives:
 
@@ -96,7 +96,7 @@ They're as big as the text around them and the same colour. When you give them a
 
 The build copies every logo into `public/dist/brand-icons-<version>/`, about 15 MB on disk, and a page only downloads the ones it shows.
 
-LinkedIn is built in, simple-icons doesn't have it anymore. Add any other missing logo before `StartTirian()`:
+LinkedIn is built in, simple-icons doesn't have it anymore. Add any other missing logo before `tirian.Start()`:
 
 ```js
 import { AddBrandIcon } from "tirian/ui";

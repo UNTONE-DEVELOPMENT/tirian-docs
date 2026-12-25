@@ -11,6 +11,7 @@ frontend/
   package.json
   src/
     index.js           loaded on every page
+    sw.js              optional, a service worker
     Css/
       Vars.css         your theme variables
       Views/           css for one view, imported from its script
@@ -84,7 +85,7 @@ CSS imported from a page script is loaded with it, and shared code between scrip
 
 ### Views
 
-A page script can also export a `View`, which `StartTirian()` starts:
+A page script can also export a `View`, which `tirian.Start()` starts:
 
 ```js
 // frontend/src/JS/Views/Notes.js
@@ -107,40 +108,49 @@ export default class Notes extends View {
 
 Both kinds work on any site. The [page router](../Backend/Plugins/PageRouter.md) needs this one, since it has to start and stop pages without reloading. Pass `this.signal` to listeners on `window` and `document`, it takes them off again when the page goes away. Listeners on the page's own elements go away with it.
 
-## StartTirian
+## Starting Tirian
 
 ```js
 // frontend/src/index.js
 import "tirian/css/index.css";
 import "tirian/icons/lucide.css";
 import "./Css/Vars.css";
-import { StartTirian } from "tirian";
+import { Tirian } from "tirian";
 
-StartTirian();
+const tirian = new Tirian();
+tirian.Start();
 
 // your own things go here
 ```
 
-That's what a new site starts with. `StartTirian()` sets up everything Tirian has: [islands](Islands.md), [the site's own icons](Icons.md#your-own-icons), the [dev menu](../Guide/DebugPanel.md), [tooltips, brand icons and the rest of the UI](UI/Index.md). It also picks up elements that are added to the page later.
+That's what a new site starts with. `tirian.Start()` sets up everything Tirian has: [islands](Islands.md), [the site's own icons](Icons.md#your-own-icons), the [dev menu](../Guide/DebugPanel.md), [tooltips, brand icons and the rest of the UI](UI/Index.md). It also picks up elements that are added to the page later.
 
 The bigger parts, like tooltips, are only downloaded once a page uses them. React and Svelte are only in the build when they're turned on in `tirian.json`.
 
-The options are for islands, see [wrapping every island](Islands.md#wrapping-every-island):
+Options are set before `Start()`:
 
 ```js
-StartTirian({
-    react: { wrap },
-    svelte: { context },
-});
+const tirian = new Tirian();
+tirian.react = { wrap };
+tirian.svelte = { context };
+tirian.dragScroll = true;
+tirian.Start();
 ```
+
+| Option | What it does |
+| --- | --- |
+| `react`, `svelte` | See [wrapping every island](Islands.md#wrapping-every-island). |
+| `dragScroll` | `true` turns on [drag scrolling](UI/DragScroll.md). |
 
 ## CSS
 
-`StartTirian` brings the variables and the CSS for Tirian's own UI, like toasts and overlays, so there's nothing to import for those.
+`Tirian` brings the variables and the CSS for Tirian's own UI, like toasts and overlays, so there's nothing to import for those.
 
 `tirian/css/index.css` is optional. It has the base styles for plain elements, like links, buttons and inputs. Leave it out if the site styles those itself.
 
 It's all in a `tirian` cascade layer, so any of your own CSS wins over it without fighting specificity.
+
+CSS can have [functions and mixins](CssFunctions.md), and nested rules.
 
 Change the look through the variables in `Css/Vars.css`:
 
@@ -163,11 +173,12 @@ Change the look through the variables in `Css/Vars.css`:
 
 | Import | What's in it |
 | --- | --- |
-| `tirian` | `StartTirian`, `D2`, `View`, `PageData`, [`HasPermission`](../Backend/Permissions.md#in-js), `Icons`, `TirianIcons`, `SearchableDropdown`, `PaginationEl` and the request functions. |
+| `tirian` | `Tirian`, `D2`, `View`, `PageData`, [`HasPermission`](../Backend/Permissions.md#in-js), `Icons`, `TirianIcons`, `SearchableDropdown`, `PaginationEl` and the request functions. |
 | `tirian/requests` | [Requests](Requests.md) on their own. |
-| `tirian/ui` | [Toasts, overlays, modals, loaders, orderable lists, dropdowns, the lightbox, image cropping and the bug reporter](UI/Index.md). |
-| `tirian/elements/*` | Custom elements, imported one by one. The [image drag area](UI/ImageDragArea.md) and the [markdown editor](UI/TextEditor.md) are there. |
-| `tirian/utils` | Small helpers, url params, HTML sanitizing and lazy loading, see [below](#utilities). |
+| `tirian/ui` | [Toasts, overlays, modals, loaders, orderable lists, dropdowns, the lightbox, image cropping, the colour picker and the bug reporter](UI/Index.md). |
+| `tirian/elements/*` | Custom elements, imported one by one. The [image drag area](UI/ImageDragArea.md), the [markdown editor](UI/TextEditor.md) and the [Unicorn Studio player](UI/UnicornStudio.md) are there. |
+| `tirian/utils` | Small helpers, url params and HTML sanitizing, see [below](#utilities). |
+| `tirian/markdown` | [Markdown](Markdown.md) to clean HTML. |
 | `tirian/react` | React [islands](Islands.md). |
 | `tirian/svelte` | Svelte [islands](Islands.md). |
 | `tirian/page-router` | The [page router](../Backend/Plugins/PageRouter.md). |
@@ -178,7 +189,7 @@ Change the look through the variables in `Css/Vars.css`:
 | `tirian/css/*` | The stylesheets. |
 | `tirian/icons/*` | The [icon packs](Icons.md). |
 
-[D2](D2.md) is the DOM helper for building elements in JS.
+[D2](D2.md) is the DOM helper for building elements in JS. A site can also have a [service worker](ServiceWorkers.md).
 
 ## Utilities
 
@@ -187,6 +198,7 @@ From `tirian/utils`:
 | Function | What it does |
 | --- | --- |
 | `debounce(fn, ms)` | Calls `fn` once calls stop for `ms`. |
+| `new Polling(seconds, callback)` | Runs `callback` right away and then every `seconds`, but not while the tab is hidden. `forceRun()` runs it now, `destroy()` stops it. |
 | `RandomString(length)` | Random letters and numbers. Not for anything secret. |
 | `Timings` | Times your own JS for the [dev menu](../Guide/DebugPanel.md#client-timings). |
 | `removeItemOnce(array, item)`, `removeItemAll(array, item)` | Removes an item from an array in place. |
@@ -203,7 +215,6 @@ From `tirian/utils`:
 | `MinutesSeconds(seconds)` | `3:07`. |
 | `hexToHSL(hex)`, `rgbToHsl(r, g, b)` | Colours to hue, saturation and lightness. The first gives 0-360 and 0-100, the second 0-1. |
 | `getAverageRGB(image)` | The average colour of a loaded `<img>`, as `{ r, g, b }`. |
-| `createLazyLoadInstance()` | A [vanilla-lazyload](https://github.com/verlok/vanilla-lazyload) instance for every `img.lazy` with a `data-src`, which is what `D2.LazyImage` makes. Call `update()` on it after adding more. |
 
 ### Settings
 
@@ -226,11 +237,12 @@ If the browser blocks storage nothing breaks, settings just aren't remembered.
 ### SanitizeHTML
 
 ```js
-import { marked } from "marked";
 import { SanitizeHTML } from "tirian/utils";
 
-element.innerHTML = SanitizeHTML(marked.parse(markdown));
+element.innerHTML = SanitizeHTML(html);
 ```
+
+For markdown there's [`Markdown()`](Markdown.md), which does this for you.
 
 Keeps text formatting, lists, tables, links and images, and drops everything else, scripts and event attributes included. Urls have to be `http` or `https`.
 

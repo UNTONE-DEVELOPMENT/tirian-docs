@@ -20,6 +20,7 @@ const text = field.getContent();
 | --- | --- |
 | `height` | `300px` by default. |
 | `preview-style` | `vertical` puts the preview next to the text, `tab` behind a tab. `vertical` by default. |
+| `no-autofocus` | The editor doesn't take focus when it loads or when `setContent` fills it. |
 
 The editor is only downloaded once one is on the page. A `finishevent` event fires when it's ready. `setContent` works before that too, `getContent` is empty until then. There's no change event.
 

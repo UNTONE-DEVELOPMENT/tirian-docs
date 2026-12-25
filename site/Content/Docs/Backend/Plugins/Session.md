@@ -65,7 +65,7 @@ Session::Logout();
 
 `Login()` starts a fresh session (the account's old one is thrown away) and sets the cookie. With the [OAuth login](OauthLogin.md) plugin you won't call these yourself.
 
-Nothing happens until something asks. A page that never checks the session never touches the database and never sets a cookie.
+Nothing happens until something asks. A page that never checks the session never touches the database and never sets a cookie, except for the [last page](OauthLogin.md#going-back-to-the-last-page) with the OAuth login plugin.
 
 ## Several accounts at once
 
@@ -132,7 +132,7 @@ The session key can also be sent as `Authorization: Bearer <key>` instead of the
 Session::RememberPath("/notes");
 ```
 
-Only plain local paths are kept, never another site and never `/login`, `/oauth` or `/logout`.
+It's kept for 10 minutes, a second argument is another number of seconds and `0` is until the browser closes. Only plain local paths are kept, never another site and never `/login`, `/oauth` or `/logout`.
 
 ## Config
 
@@ -147,8 +147,27 @@ Only plain local paths are kept, never another site and never `/login`, `/oauth`
 | --- | --- | --- |
 | `max_accounts` | `1` | How many accounts one browser can be logged into. |
 | `read_cookie` | | For moving an older site over without logging everyone out. Called with the cookie when it isn't in Tirian's format, returns a list of session keys with the active one first. |
+| `can_use` | | Called with the user id of every account in the cookie, once per request. Anything but `true` logs that account out of the browser. |
 
 For `read_cookie` to work, the old sessions have to be in `Tirian_Sessions` with `Key` set to the SHA-256 of the old key. Old keys have to be 64 letters and numbers. The cookie is rewritten in the new format the first time it's used.
+
+### Banned users
+
+A session keeps working until it runs out, so checking for a ban when someone logs in isn't enough. `can_use` is asked on every request that uses the session:
+
+```php
+$app->Enable(Session::class, ['can_use' => [Auth::class, 'CanUse']]);
+```
+
+```php
+static function CanUse($userId)
+{
+    $banned = Connection::execSelect("SELECT ID FROM Users WHERE ID = ? AND Banned = 1", "i", [$userId]);
+    return count($banned) == 0;
+}
+```
+
+It's a query on every one of those requests, so keep it small. Don't use `Session` in there, it's still loading. It doesn't stop someone from logging in again, do that in [`on_login`](OauthLogin.md#on_login).
 
 ## Storage
 
@@ -174,5 +193,5 @@ The cookie is `HttpOnly`, `SameSite=Lax`, and `Secure` when the site runs on htt
 | `Session::RevokeDevice($id)` | Logs one of them out, `false` for the one in use. |
 | `Session::CsrfToken()` | The session's CSRF token, empty when logged out. |
 | `Session::ViaBearer()` | Whether this request used a bearer token. |
-| `Session::RememberPath($path = null)` | Remembers where to go after logging in, the current page by default. |
+| `Session::RememberPath($path = null, $seconds = 600)` | Remembers where to go after logging in, the current page by default. |
 | `Session::ReturnPath($default = "/")` | The remembered path, forgotten once read. |

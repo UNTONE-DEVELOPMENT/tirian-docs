@@ -32,6 +32,7 @@ Since `boot.php` is shared by the web and Harmony, enabled plugins are there for
 | --- | --- | --- |
 | [Session](Session.md) | `session` | Logged in sessions, CSRF tokens, and the `requireLogin`, `csrf`, `sameOrigin` and `noSession` route keys. |
 | [OAuth login](OauthLogin.md) | `oauth` | `/login`, `/oauth` and `/logout` through UNTONE ID or osu!. |
+| [Registration](Registration.md) | `registration` | Remembers who's signing up when a first login isn't enough for an account. |
 | [Deploy](Deploy.md) | `deploy` | Gets the frontend from GitHub Actions when you deploy, instead of building it on the server. |
 | [Memcache](Memcache.md) | `memcache` | Query caching and shared rate limits. |
 | [S3](S3.md) | `s3` | Buckets on R2, AWS or any S3 compatible storage. |

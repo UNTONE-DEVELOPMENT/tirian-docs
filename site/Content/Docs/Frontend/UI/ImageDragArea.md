@@ -23,6 +23,7 @@ area.addEventListener("change", () => {
 | `allowed-content` | `image`, `video`, `audio` or an extension like `.zip`, separated by commas. `image` by default. |
 | `max` | How many files of each type, 1 by default. `max-images`, `max-videos` and `max-audios` for one type. |
 | `max-size` | The limit per file in MB, there's none without it. `max-size-images`, `max-size-videos` and `max-size-audios` for one type. |
+| `max-size-gifs` | The limit for gifs in MB, for servers that treat them as video. Without it they use the image limit. They're still images for everything else. |
 | `add-more` | New files are added to the ones already there instead of replacing them. |
 | `allow-paste` | Pasting an image anywhere on the page adds it. |
 | `drag-when-set` | Clicking it picks another file when there already is one. There's no remove button then. |
