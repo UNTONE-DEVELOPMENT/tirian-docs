@@ -30,6 +30,10 @@ async function Report() {
 }
 ```
 
+<div demo="Feedback"></div>
+
+This one answers like a real endpoint, but doesn't save anything.
+
 `PickSection` gives `null` when cancelled, and `{ section: "none", name: "None" }` when nothing was picked. `GiveFeedback` takes the same options as `ReportBug` and opens the feedback form.
 
 A button that's about one part of the page doesn't need the picker, call `ReportBug` with that part's `section` and `name`.

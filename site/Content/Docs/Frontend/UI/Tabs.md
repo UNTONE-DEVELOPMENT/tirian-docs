@@ -19,6 +19,10 @@ The open tab goes in the url as `?page=about`, so links and the back button work
 
 The open tab's button has the class `otab-button-active`, how it looks is up to the site. An empty button gets the tab's name as its text.
 
+Here's one that fades, stays out of the url and doesn't scroll:
+
+<div demo="Tabs"></div>
+
 ## Attributes
 
 These go on the container:
@@ -31,6 +35,7 @@ These go on the container:
 | `otab-delay` | Milliseconds to wait before showing the new tab. It has the class `otab-predelay-activated` right away. |
 | `otab-height-max` | Keeps the container as high as its tallest tab. Leave `otab-hidden` off the tabs, it has to measure them. |
 | `otab-no-history` | Doesn't change the url. |
+| `otab-no-scroll` | Stays where it is when switching tabs. Without it the page goes back to the top, which is for tabs that are most of the page. |
 
 Containers can go inside each other's tabs. A button belongs to the closest container around it, `otab-button-container="page"` points it at an outer one instead.
 

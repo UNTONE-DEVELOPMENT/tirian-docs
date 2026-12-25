@@ -7,6 +7,8 @@ order: 5
 <a href="https://github.com/me" tooltip="GitHub">...</a>
 ```
 
+<div demo="Tooltips"></div>
+
 Any element with a `tooltip` attribute gets a [tippy](https://atomiks.github.io/tippyjs/) tooltip, including elements added to the page later. Tippy and its CSS are only downloaded once a page actually has one, so pages without tooltips pay nothing for them.
 
 ## Placement

@@ -12,6 +12,8 @@ element.innerHTML = Markdown(post.Content);
 element.innerHTML = Markdown(post.Content, { breaks: true, embeds: true });
 ```
 
+<div demo="Markdown"></div>
+
 `null` and `undefined` give an empty string.
 
 ## Options
@@ -31,4 +33,4 @@ marked is only downloaded by pages that import `tirian/markdown`.
 
 ## In PHP
 
-To render on the server there's [`Markdown::Parse()`](../Backend/Routing/ContentViews.md#markdown). It's a separate renderer, so the output isn't exactly the same.
+To render on the server there's [`Markdown::Parse()`](../Backend/Routing/ContentViews.md#markdown). It's a separate renderer, so the output isn't exactly the same. For text that other people see, use [UserText](../Backend/Plugins/UserText.md).

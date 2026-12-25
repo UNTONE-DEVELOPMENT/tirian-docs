@@ -23,7 +23,7 @@ Discord::SendMessage(AppConfig::Get("MOD_WEBHOOK"), [
 
 Both return `true` when Discord took it, and never ping anyone. The page waits for Discord, up to 10 seconds. Check the key with [`Skip()`](../Guide/Configuration.md#missing-keys-in-dev) first, so it drops out in dev.
 
-[Services](Services/Index.md#what-a-service-gets) have their own `Discord`, which keeps to Discord's limits. Use that one for lots of messages.
+[Services](Services/Tools.md#discord) have their own `Discord`, which keeps to Discord's limits. Use that one for lots of messages.
 
 ## The rest
 

@@ -3,7 +3,7 @@ title: Route blocks
 order: 2
 ---
 
-A route block is a small header at the top of a view or api file. It holds the things that have to happen before the page runs: checking the method, rate limiting, requiring a login, setting cache headers.
+A route block is a small header at the top of a view. It holds the things that have to happen before the page runs: checking the method, rate limiting, requiring a login, setting cache headers. [Api routes](Api.md) have the same keys in their attribute.
 
 ```php
 <$route
@@ -86,9 +86,9 @@ If two extensions end up needing to run before each other, you get an error nami
 
 ## Where blocks apply
 
-- Views and api files: the block at the top of the file.
+- Views: the block at the top of the file.
 - [Content views](ContentViews.md): the block in the wrapper view applies to every page it renders. The docs site puts `cache 60` in `*Document.php`, so every page is cached.
-- [Data controllers](Api.md): there's no file header, so the same keys go in the `route` argument of the attribute, e.g. `route: ["requireLogin", "rateLimit" => [30, 60]]`.
+- [Api routes](Api.md): there's no file header, so the same keys go in the `route` argument of the attribute, e.g. `route: ["requireLogin", "rateLimit" => [30, 60]]`.
 
 ## Writing your own
 

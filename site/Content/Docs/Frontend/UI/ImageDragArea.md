@@ -18,6 +18,8 @@ area.addEventListener("change", () => {
 <image-drag-area id="photos" max="5" max-size="20" allow-paste></image-drag-area>
 ```
 
+<div demo="ImageDragArea" stacked></div>
+
 | Attribute | What it does |
 | --- | --- |
 | `allowed-content` | `image`, `video`, `audio` or an extension like `.zip`, separated by commas. `image` by default. |
@@ -53,6 +55,8 @@ if (cropped === null) {
     return;
 }
 ```
+
+<div demo="CropImage"></div>
 
 Opens a popup to crop an image `File`. It gives the cropped file with the same name and type, the original for "Don't crop", and `null` when cancelled. It throws when the browser can't open the image.
 

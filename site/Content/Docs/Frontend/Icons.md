@@ -20,6 +20,8 @@ A new site starts with `lucide.css`, delete the line if you don't want it. Impor
 | `phosphor-thin`, `phosphor-light`, `phosphor`, `phosphor-bold`, `phosphor-fill`, `phosphor-duotone` | `<i class="ph ph-heart">`, `<i class="ph-fill ph-heart">` |
 | `iconoir`, `iconoir-solid` | `<i class="iconoir-heart">`, `<i class="iconoir-heart-solid">` |
 
+<div demo="Icons"></div>
+
 The names are the ones from [Lucide](https://lucide.dev/icons/), [Phosphor](https://phosphoricons.com) and [Iconoir](https://iconoir.com). For Lucide, `<i data-lucide="heart">` and `<i class="icon-heart">` work too.
 
 ## In JS
@@ -82,6 +84,8 @@ Logos are the exception, those are svgs from [simple-icons](https://simpleicons.
 ```html
 <i brand="github"></i>
 ```
+
+<div demo="BrandIcons"></div>
 
 `tirian.Start()` swaps the element for an inline `<svg class="brand-icon">`. In JS it's `D2.BrandIcon("github")`. Names are simple-icons slugs: lowercase letters and numbers, like `bluesky`, `lastdotfm`, `osu`. `simple-icon="github"` works too.
 

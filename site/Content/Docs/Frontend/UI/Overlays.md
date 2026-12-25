@@ -18,6 +18,8 @@ const panel = D2.Div("panel", () => {
 const overlay = new Overlay(panel);
 ```
 
+<div demo="Overlay"></div>
+
 Clicking the backdrop or pressing Escape closes it. Escape only closes the top overlay when several are open.
 
 The full arguments are `new Overlay(element, hpos, vpos, closeable, options)`:
@@ -60,6 +62,8 @@ const modal = new Modal("Delete note?", "This can't be undone.", [
 ], new ModalIcon("trash", "#e5484d"));
 ```
 
+<div demo="Modal"></div>
+
 A button takes a third argument, `{ style, focused }`. `style` adds classes, `"cta"` for the main action or `"danger"` for a destructive one. `focused` gives that button focus when the modal opens.
 
 ```js
@@ -93,3 +97,5 @@ loader.SetProgress(0.4);
 loader.SetText("Almost done...");
 loader.remove();
 ```
+
+<div demo="Loader"></div>

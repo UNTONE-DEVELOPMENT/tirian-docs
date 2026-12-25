@@ -24,3 +24,5 @@ View::Layout("Base");
     <h1>Tirian is a work-in-progress PHP/Vite framework with React and Svelte support by UNTONE</h1>
     <p>We're still working hard on this, and it's not yet ready for use. Please check back later!</p>
 </div>
+
+<?php View::Partial("Footer"); ?>

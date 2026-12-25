@@ -27,7 +27,7 @@ Every `.env` key has to be defined somewhere, with a type. The framework defines
 
 A required `.env` key that isn't set only counts as a problem in production. With `DEV=true` the site runs without it, see [Missing keys in dev](#missing-keys-in-dev).
 
-On the web, a config problem stops every request with a 500. The problems are written to the PHP error log, and shown on the page when `DEV=true`. On the command line it stops most commands. The ones that don't need a working config still run: `env:check`, `env:migrate`, `install`, `dev`, `build`, `up`, `down`, `cron:units`, `deploy:log`, `new`, `init`, and everything under `framework:` and `translations:`.
+On the web, a config problem stops every request with a 500. The problems are written to the PHP error log, and shown on the page when `DEV=true`. On the command line it stops most commands. The ones that don't need a working config still run: `env:check`, `env:migrate`, `install`, `dev`, `build`, `up`, `down`, `services:units`, `deploy:log`, `new`, `init`, and everything under `framework:` and `translations:`.
 
 ## Framework keys
 
@@ -119,7 +119,7 @@ In production required keys are always there, so nothing gets skipped by acciden
 
 Without `Skip()`, `Get()` throws as soon as something asks for the missing key. That's what you want for things that can't drop out: `/login` without OAuth keys shows an error naming the key, and the rest of the site works.
 
-`FrameworkConfig::Skip()` does the same for framework and plugin keys, and [services](../Backend/Services/Index.md) have `this.Skip()`.
+`FrameworkConfig::Skip()` does the same for framework and plugin keys, and [services](../Backend/Services/Tools.md) have `this.Skip()`.
 
 ### Renamed keys
 

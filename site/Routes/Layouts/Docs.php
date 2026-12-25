@@ -9,7 +9,7 @@ View::Layout("Base");
 $currentTab = Nav::TabFor(Content::$path);
 ?>
 <div class="docs">
-    <aside class="docs-sidebar">
+    <aside class="docs-sidebar" page-persist="sidebar-<?= e($currentTab) ?>" page-links>
         <a class="docs-logo" href="/">
             <img src="/img/tirian-logo-for-black-bg.svg" alt="Tirian" width="486" height="211">
         </a>
@@ -53,6 +53,7 @@ $currentTab = Nav::TabFor(Content::$path);
             <?php } ?>
         </nav>
         <?= View::$currentContent ?>
+        <?php View::Partial("Footer"); ?>
     </main>
     <aside class="docs-toc"></aside>
 </div>

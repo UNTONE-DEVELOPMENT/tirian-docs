@@ -36,7 +36,7 @@ Without the Deploy plugin the frontend is built on the server with `bun install 
 
 Sites with [services](../Services/Index.md) install the services' packages on the server either way, and tell the services to restart once the deploy is done.
 
-[Fast tasks](../../Guide/Harmony/Tasks.md#more-than-once-a-minute) restart on the new code too. A deploy doesn't set up systemd units, so after deploying a site's first fast task, run `./harmony cron:units` on the server and add the new service.
+[Fast tasks](../../Guide/Harmony/Tasks.md#more-than-once-a-minute) restart on the new code too.
 
 Read the log with `./harmony deploy:log`, or `./harmony deploy:log 200` for more lines.
 
@@ -54,7 +54,7 @@ After that:
 
 - For nginx, include `vendor/tirian/framework/nginx/site.conf` in the site's server block. Copy it first, the root and the PHP socket in it have to be changed.
 - PHP has to be able to write to `storage/`.
-- `./harmony cron:units` prints what runs the [tasks](../../Guide/Harmony/Tasks.md#scheduling), and `./harmony services:units` does the same for [services](../Services/Index.md#running-them).
+- `./harmony services:units` prints the systemd unit that runs the [tasks](../../Guide/Harmony/Tasks.md#scheduling) and [services](../Services/Running.md#on-a-server).
 
 ### Migrations during a deploy
 

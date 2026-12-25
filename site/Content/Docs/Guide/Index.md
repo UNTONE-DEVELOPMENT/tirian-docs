@@ -11,7 +11,7 @@ The rule everything follows: **as little code in the app as possible, as much ex
 
 ## What's in it
 
-- **Routing** from files: `site/Routes/Views/About.php` is `/about`, `site/Routes/Api/Notes/Add.php` is `POST /api/notes/add`. See [Routing](../Backend/Routing/Index.md).
+- **Routing** from files: `site/Routes/Views/About.php` is `/about`, the methods of `site/Routes/Api/Notes.php` are `/api/notes/...`. See [Routing](../Backend/Routing/Index.md).
 - **Route blocks**, a small header at the top of a file for things like rate limits and login checks. See [Route blocks](../Backend/Routing/RouteBlocks.md).
 - **Plugins** that ship with the framework and are switched on in code: Session, OAuth login, Deploy, Memcache, S3, Media, Mail, an admin, error collecting, roles, health checks, a page router, translations and Weblate. See [Plugins](../Backend/Plugins/Index.md).
 - **Database** helpers with raw SQL, Phinx migrations and database views. See [Database](../Backend/Database/Index.md).
@@ -62,4 +62,5 @@ View::Layout("Base");
 
 The tabs at the top split these docs up. The guide is for setting up and running a site, [Backend](../Backend/Index.md) is what runs on the server, and [Frontend](../Frontend/Index.md) is what runs in the browser.
 
+> [!NOTE]
 > These docs are themselves a Tirian site. Every page is a markdown file in `site/Content/Docs`, served through a [content view](../Backend/Routing/ContentViews.md).

@@ -57,26 +57,11 @@ From a migration whose class extends `Tirian\Database\Migration`, `$this->Task("
 
 Set `$frequency` to the number of seconds between runs. Tasks with `null` (the default) only run when called.
 
-`./harmony cron` runs every scheduled task that's due. Run it every minute and each task runs on its own schedule. `cron:units` prints a systemd service and timer that do that, filled in for this site:
+`./harmony cron` runs every scheduled task that's due, and `./harmony service all` does that every minute, next to the site's [services](../../Backend/Services/Running.md#on-a-server). `services:units` prints the one systemd unit a site needs for all of it:
 
 ```bash
-./harmony cron:units
+./harmony services:units
 ```
-
-```ini
-# /etc/systemd/system/my-site-cron.service
-[Service]
-Type=oneshot
-WorkingDirectory=/var/www/my-site
-ExecStart=/usr/bin/php /var/www/my-site/harmony cron
-
-# /etc/systemd/system/my-site-cron.timer
-[Timer]
-OnCalendar=*-*-* *:*:00
-Persistent=true
-```
-
-Save both files, then `systemctl daemon-reload && systemctl enable --now my-site-cron.timer`.
 
 If a task is still running when its next turn comes, that turn is skipped instead of running it twice. `cron` exits with `1` if any task failed.
 
@@ -103,24 +88,7 @@ If `cron` is already running one of them, the deploy waits up to 5 minutes for i
 public $frequency = 2;
 ```
 
-It needs its own systemd service, set up once. As soon as the site has a fast task, `cron:units` prints that one too:
-
-```ini
-# /etc/systemd/system/my-site-cron-fast.service
-[Unit]
-StartLimitIntervalSec=0
-
-[Service]
-WorkingDirectory=/var/www/my-site
-ExecStart=/usr/bin/php /var/www/my-site/harmony cron:fast
-Restart=always
-RestartSec=2
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Save it, then `systemctl daemon-reload && systemctl enable --now my-site-cron-fast.service`. Without it fast tasks never run by themselves. The [admin](../../Backend/Plugins/Admin.md) and `env:check` warn when it isn't running, and the [HealthCheck plugin](../../Backend/Plugins/HealthCheck.md) says so in Discord when it stops or was never set up.
+`service all` runs these in a separate process, `cron:fast`, as soon as the site has one. The [admin](../../Backend/Plugins/Admin.md) and `env:check` warn when it isn't running, and the [HealthCheck plugin](../../Backend/Plugins/HealthCheck.md) says so in Discord when it stops or was never set up.
 
 Things to know when writing one:
 
@@ -128,7 +96,7 @@ Things to know when writing one:
 - **The process stays alive.** Static variables keep their values between runs, and changes to `.env` need a `systemctl restart`. Deploys restart it by themselves, after the running task is done.
 - **Restarting it stops everything it started**, including commands in the background.
 
-If the database goes away it exits, and systemd keeps starting it until the database is back. It also restarts itself when its memory use grows too much.
+If the database goes away it exits, and `service all` keeps starting it until the database is back. It also restarts itself when its memory use grows too much.
 
 Nothing runs it in dev, so start `./harmony cron:fast` yourself when you need it.
 

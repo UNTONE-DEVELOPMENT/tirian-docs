@@ -17,6 +17,8 @@ PushToast({
 });
 ```
 
+<div demo="Toasts"></div>
+
 | Option | Default | What it does |
 | --- | --- | --- |
 | `theme` | `default` | `default`, `error`, `success`, `info` or `warning`. |
@@ -39,4 +41,4 @@ PushToast({ theme: "achievement", content: "First note!" });
 
 `icon` is a key of `TirianIcons`, and a theme without one has no icon. For your own icon, add a key to `TirianIcons` and use that.
 
-The toast gets the class `toasts__toast-achievement` to style it. `--toast-col` is the theme's colour, used by the icon and the time bar.
+The toast gets the class `toasts__toast-achievement` to style it. `--toast-col` is the theme's colour, used by the icon and the bar along the top. The bar shows how much time is left, and stays full on toasts that don't go away by themselves.

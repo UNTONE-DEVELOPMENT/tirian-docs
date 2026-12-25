@@ -98,4 +98,9 @@ The hash doesn't exist until the processor has been over the file, so asking rig
 Media::Delete($hash);
 ```
 
-Removes every file and both rows. Check nothing else uses the hash first. Upload, delete and the processor all take the same per hash lock, so a file can't be deleted halfway through being processed.
+Removes every file and both rows.
+
+> [!CAUTION]
+> Check that nothing else uses the hash first, there's no way to get the files back.
+
+Upload, delete and the processor all take the same per hash lock, so a file can't be deleted halfway through being processed.

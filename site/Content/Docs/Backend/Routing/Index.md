@@ -9,8 +9,7 @@ There's no route table to write. Tirian builds the routes from the files in your
 | Source | Method | Example file | Route |
 | --- | --- | --- | --- |
 | [Views](Views.md) | GET, HEAD | `site/Routes/Views/About.php` | `/about` |
-| [Api files](Api.md) | POST | `site/Routes/Api/Notes/Add.php` | `/api/notes/add` |
-| [Data controllers](Api.md) | from the attribute | `site/DataControllers/Notes.php` | `/api/notes/...` |
+| [Api routes](Api.md) | from the attribute | `site/Routes/Api/Notes.php` | `/api/notes/...` |
 | [Content views](ContentViews.md) | GET, HEAD | `site/Content/Docs/Intro.md` | `/intro` |
 | Plugins | any | added in code | e.g. the deploy webhook |
 | [Service worker](../../Frontend/ServiceWorkers.md) | GET, HEAD | `frontend/src/sw.js` | `/sw.js` |
@@ -35,7 +34,7 @@ Files are PascalCase and routes are snake_case: every new capital starts a new w
 | `site/Routes/Views/Sitemap[.]xml.php` | `/sitemap.xml` |
 | `site/Routes/Views/*404.php` | not routed |
 
-Parameters are left as they are, so `{userId}` stays `{userId}`. Api files, data controllers and content files are named the same way, with `/api` in front for the api ones.
+Parameters are left as they are, so `{userId}` stays `{userId}`. Api routes and content files are named the same way, with `/api` in front for the api ones.
 
 For a real dot in the url, write it as `[.]`. It works in folder names too, so `site/Routes/Views/[.]well-known/openid-configuration.php` is `/.well-known/openid-configuration`. Content files don't need it, dots in their names are already just dots.
 
@@ -64,11 +63,14 @@ Routes without parameters always win over routes with them, so `/user/new` is ma
 | `site/Routes/Views/Wiki/Index.php` | `/wiki` |
 | `site/Routes/Views/Wiki/{path*}.php` | `/wiki/a`, `/wiki/a/b/c` |
 
-On `/wiki/a/b/c`, `Routing::$arguments["path"]` is `a/b/c`. This works in views, api files and data controller paths.
+On `/wiki/a/b/c`, `Routing::$arguments["path"]` is `a/b/c`. This works in views and api paths.
 
 These are tried after every other route, so `/wiki/{a}/{b}` wins over `/wiki/{path*}`. Between two of them, the one with more fixed text wins.
 
-The value is already url decoded and can have anything in it, `..` included. Never use it as a file path without checking it first.
+The value is already url decoded and can have anything in it, `..` included.
+
+> [!WARNING]
+> Never use it as a file path without checking it first.
 
 Shells treat `*` and `[ ]` specially, so put quotes around these file names on the command line.
 
@@ -119,6 +121,34 @@ Routing::AddRedirect("/p/{key}", function ($key) {
 ```
 
 A function has to add the query string itself. If a view has the same route, the view wins.
+
+## Other hosts
+
+A site can answer on more domains than its own, like a subdomain for every shop. Add them in `boot.php`:
+
+```php
+Routing::AddHost("{shop}.example.com", "Shop", ["/api/search"]);
+```
+
+That host then only has the routes in `site/Routes/Hosts/Shop/`, which has its own `Views` and `Api` folders:
+
+| File | Route |
+| --- | --- |
+| `site/Routes/Hosts/Shop/Views/Index.php` | `tanza.example.com/` |
+| `site/Routes/Hosts/Shop/Views/Item/{id}.php` | `tanza.example.com/item/5` |
+| `site/Routes/Hosts/Shop/Api/Cart.php` | `tanza.example.com/api/cart` |
+
+Nothing else of the site is there: no login, no api routes, no plugin pages. The third argument lists the routes of the site it should have too, written like `./harmony routes` shows them.
+
+- The first argument can be a list, like `["example.com", "{shop}.example.com"]`. `{name}` is one part of the host, and ports don't count.
+- `Routing::$hostArguments["shop"]` has the `{name}` parts, `Routing::$host` is the name (`Shop`), or `null` on the site itself.
+- The host in `URL` is always the site, whatever the patterns say.
+- Layouts and partials are shared. `Views/*404.php` in the host's folder is its own 404 page, without one it's the site's.
+- Views are named after the host, so `Views/Index.php` has the script `JS/Views/Shop.Index.js`.
+- Relative links and `Embed::Absolute()` don't know about each other: a link to the site needs the full `URL`.
+- The [session](../Plugins/Session.md) cookie is only for the site's own domain, so everyone is logged out there.
+
+The web server has to send those domains to the same `public/`, with a certificate for them.
 
 ## Conflicts
 

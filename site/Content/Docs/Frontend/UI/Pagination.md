@@ -19,6 +19,8 @@ pages.addEventListener("page", (e) => {
 pages.initialize(PER_PAGE, 1200);
 ```
 
+<div demo="Pagination"></div>
+
 `link-id` is its name in the url, so this one is `?page=3`. Page numbers in JS start at 0, the url and the buttons start at 1.
 
 | Attribute | What it does |

@@ -3,6 +3,7 @@ cache 60
 $>
 <?php
 
+use App\UI\Demos;
 use App\UI\Nav;
 use Tirian\Frontend\Content;
 use Tirian\Frontend\Embed;
@@ -27,7 +28,7 @@ $neighbours = Nav::Neighbours(Content::$path);
     <?php if (isset(Content::$meta["description"])) { ?>
         <p class="lead"><?= e(Content::$meta["description"]) ?></p>
     <?php } ?>
-    <?= Markdown::Parse(Content::$text) ?>
+    <?= Demos::Fill(Markdown::Parse(Content::$text)) ?>
 </article>
 <nav class="docs-pager">
     <?php if ($neighbours["previous"] !== null) { ?>

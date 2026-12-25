@@ -46,6 +46,8 @@ input.value = "";
 UpdateAutosize(input);
 ```
 
+<div demo="Autosize"></div>
+
 ## Elements added later
 
 `OnPageChange` is for your own things that work from attributes. It runs right away, and again every time something is added to the page:

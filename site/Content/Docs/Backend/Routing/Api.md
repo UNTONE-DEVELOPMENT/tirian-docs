@@ -1,17 +1,9 @@
 ---
-title: API and data controllers
+title: API
 order: 3
 ---
 
-There are two ways to write api endpoints. Both live under `/api` and both answer in the same JSON shape.
-
-| | Api files | Data controllers |
-| --- | --- | --- |
-| Where | `site/Routes/Api/` | `site/DataControllers/` |
-| One route is | a file | a method |
-| Method | always POST | set per method |
-| Route keys | a [route block](RouteBlocks.md) at the top | the attribute's `route` argument |
-| Good for | one off endpoints | a group of endpoints around one thing |
+Api routes are classes in `site/Routes/Api/`. They read the request and hand it to a [data controller](../Database/DataControllers.md), which has the queries. Everything lives under `/api` and answers in the same JSON shape.
 
 ## The response shape
 
@@ -61,13 +53,13 @@ Leave the alert out when the page handles it itself, like a login form asking fo
 
 ## Returning things
 
-Api files and data controller methods return whatever they want to send:
+A route returns whatever it wants to send. Data controllers return a `Response`, so most of the time that's just passed on:
 
 | Return | Response |
 | --- | --- |
 | an array | `success: true` with the array as `content` |
 | a `Response` | that response |
-| a string | sent as is, not wrapped. Only from data controllers, an api file has to `echo` it |
+| a string | sent as is, not wrapped |
 | nothing | whatever was echoed, as is |
 
 ```php
@@ -117,69 +109,66 @@ Response::WithoutAlerts(["/api/oauth/token", "/api/depot"]);
 
 Those paths and everything under them keep the old answers.
 
-## Api files
+## Routes
 
-A file in `site/Routes/Api/` is a POST route under `/api`, named the same way as [views](Index.md): `site/Routes/Api/Notes/Add.php` is `POST /api/notes/add`.
-
-```php
-// site/Routes/Api/Echo.php
-<$route
-rateLimit 5, 10
-$>
-<?php
-use Tirian\API\Response;
-
-return new Response(true, "", ["you_sent" => $_POST]);
-```
-
-JSON bodies are already merged into `$_POST`, so form posts and `fetch` with JSON read the same way.
-
-## Data controllers
-
-A data controller is a class in `site/DataControllers/` with an `#[API]` attribute on each method that should be a route.
+A class in `site/Routes/Api/` that extends `ApiRoutes`, with an `#[API]` attribute on each method that should be a route.
 
 ```php
-// site/DataControllers/Notes.php
+// site/Routes/Api/Notes.php
 <?php
-namespace Site\DataControllers;
+namespace Site\Routes\Api;
 
+use Site\DataControllers;
 use Tirian\API\API;
-use Tirian\API\DataController;
-use Tirian\API\Response;
-use Tirian\Database\Connection;
+use Tirian\API\ApiRoutes;
 use Tirian\Plugins\Session\Session;
 
-class Notes extends DataController
+class Notes extends ApiRoutes
 {
     #[API(method: 'GET', path: 'list', route: ['requireLogin'])]
     function List()
     {
-        return Connection::execSelect("SELECT ID, Body FROM Notes WHERE User_ID = ?", "i", [Session::UserID()]);
+        return DataControllers\Notes::GetFor(Session::UserID());
     }
 
-    #[API(method: 'POST', path: '{id}/delete', route: ['requireLogin', 'sameOrigin', 'csrf'])]
+    #[API(path: 'add', route: ['requireLogin', 'sameOrigin', 'csrf'])]
+    function Add()
+    {
+        return DataControllers\Notes::Create(["Body" => $_POST["body"] ?? ""]);
+    }
+
+    #[API(path: '{id}/delete', route: ['requireLogin', 'sameOrigin', 'csrf'])]
     function Delete($id)
     {
-        Connection::execOperation("DELETE FROM Notes WHERE ID = ? AND User_ID = ?", "ii", [$id, Session::UserID()]);
-        return new Response(true);
+        return DataControllers\Notes::Delete($id);
     }
 }
 ```
 
-That gives `GET /api/notes/list` and `POST /api/notes/{id}/delete`.
+That gives `GET /api/notes/list`, `POST /api/notes/add` and `POST /api/notes/{id}/delete`.
+
+The routes and the data controller usually have the same name, so import the folder with `use Site\DataControllers;` and write `DataControllers\Notes`.
+
+JSON bodies are already merged into `$_POST`, so form posts and `fetch` with JSON read the same way. Lists and objects are arrays, also when there are [files](../../Frontend/Requests.md#files) next to them.
+
+Anyone can send anything, so check that something is an array (or a string) before using it as one.
 
 ### Paths
 
 The class name becomes the start of the path, snake_cased like every other route: `Notes` is `/api/notes`, `PortfolioItem` is `/api/portfolio_item`. The attribute's `path` is added after it.
 
+Folders are part of the path too: `site/Routes/Api/Profiles/Banners.php` is the class `Site\Routes\Api\Profiles\Banners` and starts at `/api/profiles/banners`. It can sit next to a `Profiles.php`.
+
 Set `$path` on the class to start somewhere else, without the `/api`:
 
 ```php
-class Notes extends DataController
+class Notes extends ApiRoutes
 {
     public static $path = "users/notes"; // /api/users/notes
 }
 ```
+
+More than one class can start at the same path.
 
 `{name}` parts in the path are passed to the method as arguments, in order. They're in `Routing::$arguments` too. `{name*}` at the end takes [the rest of the url](Index.md#the-rest-of-the-url).
 
@@ -192,7 +181,7 @@ class Notes extends DataController
 | Argument | Default | What it does |
 | --- | --- | --- |
 | `method` | `POST` | The HTTP method. |
-| `path` | `""` | Added after the controller's path. Empty means the controller's path itself. |
+| `path` | `""` | Added after the class's path. Empty means the class's path itself. |
 | `route` | `[]` | Route block keys. A plain value is a key with no arguments, `key => [args]` passes arguments. |
 
 ```php
@@ -210,26 +199,9 @@ rateLimit 30, 60
 $>
 ```
 
-### Where the queries go
+## The old way
 
-If something has a table, it has a data controller, and the queries for that table live in there. That goes for [plugins](../Plugins/Index.md#how-a-plugin-is-built) too. Methods without `#[API]` are never routes, so other code can call them.
-
-### Scrubbing a user
-
-A controller with data that belongs to users can have a `ScrubUser`, which removes every mention of one:
-
-```php
-static function ScrubUser($userId)
-{
-    Connection::execOperation("DELETE FROM Notes WHERE User_ID = ?", "i", [$userId]);
-}
-```
-
-`./harmony user:scrub <user id>` calls it on every data controller, plugins included, so that user is like someone who's never been there. It only runs with `DEV=true`, and either everything goes or nothing does.
-
-Afterwards it lists every column ending in `User_ID` that still has the id in it, which is how you find a table you forgot. Some are fine to leave, like who got something first.
-
-Only the database can be rolled back, so if a `ScrubUser` deletes files too, do that last. It can't be a route, putting `#[API]` on it throws.
+Sites from before this have their routes in `site/DataControllers/`, extending `Tirian\API\DataController`, or one file for each route in `site/Routes/Api/`. Both still work until those sites are moved. A class that extends `Tirian\Data\DataController` can't have routes, `#[API]` on it throws.
 
 ## Packed responses
 

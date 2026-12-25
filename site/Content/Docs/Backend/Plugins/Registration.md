@@ -69,25 +69,38 @@ Create the user, then call `Registration::Finish()`. It logs them in and returns
 
 ```php
 // site/Routes/Api/Register.php
-<$route
-    sameOrigin
-    rateLimit 10, 60
-$>
 <?php
-use App\User;
+namespace Site\Routes\Api;
+
+use Site\DataControllers;
+use Tirian\API\API;
+use Tirian\API\ApiRoutes;
 use Tirian\API\Response;
 use Tirian\Plugins\Registration\Registration;
 
-$registration = Registration::Current();
-if ($registration === null) {
-    return Response::UserError("That took too long, log in again");
-}
+class Register extends ApiRoutes
+{
+    #[API(route: ['sameOrigin', 'rateLimit' => [10, 60]])]
+    function Finish()
+    {
+        $registration = Registration::Current();
+        if ($registration === null) {
+            return Response::UserError("That took too long, log in again");
+        }
 
-User::Create($registration["User_ID"], $_POST["handle"]);
-return new Response(true, "ok", Registration::Finish());
+        $user = DataControllers\Users::Create(["User_ID" => $registration["User_ID"], "Handle" => $_POST["handle"] ?? ""]);
+        if (!$user->success) {
+            return $user;
+        }
+        return new Response(true, "ok", Registration::Finish());
+    }
+}
 ```
 
-Always take the id from `Current()`, never from what the visitor sends. There's no session yet, so use `sameOrigin` and not `csrf`.
+> [!WARNING]
+> Always take the id from `Current()`, never from what the visitor sends.
+
+There's no session yet, so use `sameOrigin` and not `csrf`.
 
 ## When it ends
 

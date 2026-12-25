@@ -12,4 +12,7 @@ if (toggle) {
     toggle.addEventListener("click", () => {
         document.body.classList.toggle("menu-open");
     });
+    window.addEventListener("tirian:page-change", () => {
+        document.body.classList.remove("menu-open");
+    });
 }

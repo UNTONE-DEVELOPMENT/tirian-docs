@@ -82,7 +82,7 @@ The old `success: -1` and `success: -2` still work, as `system_error` and `messa
 | --- | --- |
 | `DoRequest(method, url, data, options)` | A normal request. |
 | `DoRequestWithLoader(method, url, data, loadingText, options)` | The same, with a full screen loader while it runs. |
-| `DoRequestWithFile(method, url, data, options)` | Sends `data` as `multipart/form-data`, for `File` and `Blob` values. |
+| `DoRequestWithFile(method, url, data, options)` | The same as `DoRequest`, but `data` can have `File` and `Blob` values in it. See [files](#files). |
 | `DoRequestCache(method, url, data, ttl, options)` | Cached for `ttl` seconds (5 by default) in IndexedDB, only when `success` is `true`. Identical requests in flight at the same time share one. |
 | `BustCache(method, url, data, options)` | Drops a cached response. |
 | `UploadToSignedUrl(url, file, contentType, onProgress, options)` | Uploads a file with a `PUT` to a presigned bucket url. Fails with the same toasts, `toast` is its only option. |
@@ -108,6 +108,25 @@ const response = await DoRequestWithFile("POST", "/api/avatar/upload", { file: i
     },
 });
 ```
+
+### Files
+
+`DoRequestWithFile` takes the same data as `DoRequest`, with files anywhere in it:
+
+```js
+await DoRequestWithFile("POST", "/api/character/edit", {
+    name: "Foxy",
+    adult: true,
+    traits: [{ name: "Height", value: 170 }],
+    picture: input.files[0],
+});
+```
+
+Files end up in `$_FILES`, and everything else in `$_POST` exactly like `DoRequest` would send it. Numbers, booleans, `null`, empty lists and nested objects all arrive as what they were, so there's no need for `JSON.stringify` or `json_decode`.
+
+A file inside of a list or object isn't in `$_POST`, it's in `$_FILES` under the same name. `{ photos: [a, b] }` is `$_FILES["photos"]["name"][0]` and so on, that's how PHP does lists of files. In a list that also has other things in it, the file's place is `null`.
+
+It's sent as `multipart/form-data`, with everything but the files as JSON in a field called `__json`. Tirian takes that apart again before your route runs. For a server that isn't Tirian, make your own `FormData` and pass it to `DoRequest`, that one is sent as it is.
 
 ## Loading indicator
 

@@ -4,7 +4,7 @@ order: 20
 description: Connections, queries and caching.
 ---
 
-Tirian talks to MySQL or MariaDB with raw SQL through `Tirian\Database\Connection`. There's no ORM and no query builder, you write the query where it's used.
+Tirian talks to MySQL or MariaDB with raw SQL through `Tirian\Database\Connection`. There's no ORM and no query builder, you write the query yourself, in a [data controller](DataControllers.md).
 
 ## Connecting
 
@@ -99,3 +99,4 @@ In dev every query shows up in the [dev menu](../../Guide/DebugPanel.md) with ho
 
 - [Migrations](Migrations.md) for changing the schema.
 - [Database views](Views.md) for views defined in code.
+- [Data controllers](DataControllers.md) for where a site's queries go.

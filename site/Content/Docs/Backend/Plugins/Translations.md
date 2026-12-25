@@ -170,7 +170,10 @@ It's `null` in English and when that exact text isn't translated, so editing it 
 
 ## Caching
 
-One url has every language, so pages send `Vary: Cookie, Accept-Language`. Cloudflare ignores that, so don't let it cache pages with the [`cache`](../Routing/RouteBlocks.md#built-in-keys) key on a translated site.
+One url has every language, so pages send `Vary: Cookie, Accept-Language`.
+
+> [!WARNING]
+> Cloudflare ignores that, so don't let it cache pages with the [`cache`](../Routing/RouteBlocks.md#built-in-keys) key on a translated site. Visitors would get each other's language.
 
 ## Options
 

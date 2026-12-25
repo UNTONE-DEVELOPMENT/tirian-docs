@@ -110,6 +110,7 @@ A provider is asked once per user per request, and nothing is kept after that. I
 | Method | What it does |
 | --- | --- |
 | `Permissions::Has($permission, $default = false, $userId = null)` | Whether a user can do something, the logged in one by default. That needs the [Session plugin](Plugins/Session.md). |
+| `Permissions::Granted($permission, $userId)` | Whether any group of a user allows something, even if it's blocked for them right now. For who someone is, like a moderator who's muted. Never use it to let someone do something. |
 | `Permissions::AddProvider($provider)` | Adds a provider. |
 | `Permissions::Forget($userId)` | Asks the providers again the next time. |
 

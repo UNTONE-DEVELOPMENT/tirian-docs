@@ -121,7 +121,8 @@ export class PostEdit extends TestTask {
 
 `TEST_USERS` has the ids of the accounts to test with. `this.user` is the id of whoever is doing the task.
 
-**Everything these users have is deleted before each run**, with [`ScrubUser`](../Backend/Routing/Api.md#scrubbing-a-user), so they're like someone who's never been there. That includes their sessions and roles.
+> [!CAUTION]
+> Everything these users have is deleted before each run, with [`ScrubUser`](../Backend/Database/DataControllers.md#scrubbing-a-user), so they're like someone who's never been there. That includes their sessions and roles.
 
 For things that take two people, do a task as somebody else. Everyone has their own browser window and login:
 
@@ -144,7 +145,10 @@ All of these go in `.env` and can be left out.
 | `TEST_EMPTY` | More keys to empty while testing, like a bot's token: `BOT_TOKEN, OTHER_KEY`. |
 | `TEST_BEFORE_TAG` | `true` makes `./harmony tag` run the tests first, and not tag when something's wrong. |
 
-If `harmony dev` is running, the tests use it. Otherwise they start it and stop it again after. In that case `MAIL_HOST` and every key with `WEBHOOK` in its name are empty, so nothing gets sent. **A `harmony dev` that was already running still sends them.**
+If `harmony dev` is running, the tests use it. Otherwise they start it and stop it again after. In that case `MAIL_HOST` and every key with `WEBHOOK` in its name are empty, so nothing gets sent.
+
+> [!WARNING]
+> A `harmony dev` that was already running still sends mail and webhooks.
 
 With a `TEST_URL` that isn't this site's `URL`, no users are scrubbed and `Harmony()` doesn't work, since that site has its own database.
 

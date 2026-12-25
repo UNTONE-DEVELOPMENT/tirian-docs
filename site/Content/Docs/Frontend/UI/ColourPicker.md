@@ -20,6 +20,8 @@ const picker = new ColourPicker(button, "#ff66aa", (hex) => {
 });
 ```
 
+<div demo="ColourPicker"></div>
+
 The callback runs when the visitor changes the colour. Colours come back as lowercase `#rrggbb`.
 
 | | |

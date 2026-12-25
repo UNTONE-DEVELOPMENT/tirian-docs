@@ -71,4 +71,7 @@ Each one gets an `ACT_` view with only the live rows, `SELECT * FROM Notes WHERE
 
 ## Syncing
 
-Each sync uses `CREATE OR REPLACE VIEW` for every view, then drops any `DYN_` or `ACT_` view in the database that no longer has a class or a `softDelete` entry. Renaming or deleting a class cleans up after itself. Don't make `DYN_` or `ACT_` views by hand, they'll be dropped.
+Each sync uses `CREATE OR REPLACE VIEW` for every view, then drops any `DYN_`, `ACT_` or `OBJ_` view in the database that no longer has a class or a `softDelete` entry. The `OBJ_` ones come from [data objects](Objects.md). Renaming or deleting a class cleans up after itself.
+
+> [!CAUTION]
+> Don't make `DYN_`, `ACT_` or `OBJ_` views by hand, they'll be dropped.

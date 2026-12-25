@@ -97,7 +97,35 @@ Nothing makes the files markdown. The wrapper decides what the text is, so the s
 
 Pass `false` as the second argument to leave out the ids and `#` links: `Markdown::Parse($text, false)`. A single new line is normally just a space, pass `true` as the third argument to turn each one into a `<br>`: `Markdown::Parse($text, false, true)`.
 
-For text your users wrote, pass `true` as the fourth argument. All HTML is taken out instead of kept: `Markdown::Parse($text, false, true, true)`.
+For text your users wrote there's [UserText](../Plugins/UserText.md), with safe HTML and mentions. To take out all HTML instead, pass `true` as the fourth argument: `Markdown::Parse($text, false, true, true)`.
+
+### Alerts
+
+A quote that starts with a type on its own line becomes a coloured box, the same as [on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts):
+
+```markdown
+> [!WARNING]
+> Never use it as a file path without checking it first.
+```
+
+> [!NOTE]
+> Something good to know.
+
+> [!TIP]
+> A better or easier way to do something.
+
+> [!IMPORTANT]
+> Needed for it to work.
+
+> [!WARNING]
+> Something that breaks if you miss it.
+
+> [!CAUTION]
+> Something that deletes things or can't be undone.
+
+The look is in `tirian/css/index.css`. For your own, the box has the classes `markdown-alert` and `markdown-alert-warning`, its title has `markdown-alert-title`, and `--alert-col` is the colour.
+
+[`Markdown()` in JS](../../Frontend/Markdown.md) doesn't have these.
 
 ### Links between pages
 

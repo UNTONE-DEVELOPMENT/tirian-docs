@@ -1,0 +1,29 @@
+#demo-tracks {
+    width: 100%;
+}
+
+.demo-track {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+    padding: 8px 14px;
+    line-height: 1.4;
+    background: var(--t-bg-2);
+    border-radius: var(--t-radius-small);
+
+    .demo-track-handle {
+        display: flex;
+        color: var(--t-fg-dim);
+    }
+
+    .demo-track-artist {
+        font-size: 14px;
+        color: var(--t-fg-dim);
+    }
+
+    .demo-track-length {
+        margin-left: auto;
+        color: var(--t-fg-dim);
+    }
+}

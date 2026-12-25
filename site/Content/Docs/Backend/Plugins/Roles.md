@@ -62,7 +62,10 @@ Roles::Give($userId, "Moderator");
 Roles::Take($userId, "Moderator");
 ```
 
-Both work right away, the user doesn't have to log in again. A key that doesn't exist throws an error. They don't check who's asking, so do that first.
+Both work right away, the user doesn't have to log in again. A key that doesn't exist throws an error.
+
+> [!WARNING]
+> They don't check who's asking, so do that first.
 
 `Banned` only counts where a permission is checked. It doesn't log anyone out or keep them from logging in.
 

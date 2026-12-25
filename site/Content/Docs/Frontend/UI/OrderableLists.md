@@ -31,6 +31,8 @@ tracks.renderList();
 document.body.appendChild(tracks.list);
 ```
 
+<div demo="OrderableList"></div>
+
 | Member | What it does |
 | --- | --- |
 | `render(item)` | Returns the item's element. `el._dragHandle` is the part you grab, leave it out and the item can't be dragged. |
@@ -40,4 +42,25 @@ document.body.appendChild(tracks.list);
 | `renderList()` | Draws the list again, call it after setting `items` yourself. |
 | `idField` | The field an item's id is in, `"ID"` by default. |
 
-Every item's `Order` is kept up to date with its place in the list. While dragging, the moving copy has the class `dragged-clone` and the gap it leaves has `drag-placeholder`.
+Every item's `Order` is kept up to date with its place in the list.
+
+## Styling items
+
+> [!WARNING]
+> Give the item its own class and style it at the top level, not nested in the list or the page around it. While it's dragged, a copy of it is moved to the `<body>`, so nested styles stop working on it.
+
+```css
+/* works */
+.track {
+    display: flex;
+}
+
+/* breaks while dragging */
+.album .track {
+    display: flex;
+}
+```
+
+Things inside the item can be nested in its class as usual. With the [page router](../../Backend/Plugins/PageRouter.md#css), these styles can't be in `Css/Views/` either, unless they're in `@global`.
+
+While dragging, the moving copy has the class `dragged-clone` and the gap it leaves has `drag-placeholder`.

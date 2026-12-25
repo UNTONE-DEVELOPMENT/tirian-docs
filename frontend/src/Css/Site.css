@@ -124,8 +124,16 @@ a.docs-nav-heading:hover,
 }
 
 .docs-main {
-    padding: 0 0 80px;
+    padding: 0 0 24px;
     min-width: 0;
+
+    .footer {
+        margin-top: 56px;
+        background: transparent;
+        >div {
+            padding: 20px 0;
+        }
+    }
 }
 
 .docs-tabs {
@@ -245,7 +253,7 @@ a.docs-nav-heading:hover,
     margin-top: 16px;
 }
 
-.markdown h1 {
+.markdown > h1 {
     font-size: 50px;
     line-height: 1.15;
     font-weight: 900;
@@ -258,13 +266,13 @@ a.docs-nav-heading:hover,
     color: var(--t-fg-dim);
 }
 
-.markdown h2 {
+.markdown > h2 {
     margin-top: 48px;
     font-size: 1.5em;
     line-height: 1.3;
 }
 
-.markdown h3 {
+.markdown > h3 {
     margin-top: 32px;
     font-size: 1.2em;
 }
@@ -322,7 +330,7 @@ a.docs-nav-heading:hover,
     line-height: 1.6;
 }
 
-.markdown blockquote {
+.markdown blockquote:not(.markdown-alert) {
     padding: 14px 18px;
     color: var(--t-fg);
     background: var(--brand-soft);
@@ -351,6 +359,83 @@ a.docs-nav-heading:hover,
 
 .markdown tr + tr td {
     border-top: 1px solid var(--t-bg);
+}
+
+.demo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    height: 380px;
+    border-radius: var(--t-radius);
+    overflow: hidden;
+
+    .demo-code {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        background: var(--docs-code-bg);
+    }
+
+    .demo-tabs {
+        display: flex;
+        gap: 4px;
+        padding: 10px 10px 0;
+    }
+
+    .demo-tab {
+        padding: 4px 12px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--t-fg-dim);
+        background: transparent;
+        border: none;
+        transition: color 0.15s ease, background 0.15s ease;
+
+        &:hover {
+            color: var(--t-fg);
+            background: var(--t-bg-2);
+        }
+
+        &.otab-button-active {
+            color: var(--t-fg);
+            background: var(--brand-soft);
+        }
+    }
+
+    .demo-file {
+        flex: 1;
+        min-height: 0;
+        padding: 14px 20px 20px;
+        overflow: auto;
+        font-size: 14px;
+        background: transparent;
+        border-radius: 0;
+    }
+
+    .demo-preview {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        align-content: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 0;
+        padding: 20px;
+        overflow: auto;
+        background: color-mix(in srgb, var(--brand) 10%, var(--docs-code-bg));
+    }
+
+    &.stacked {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+
+        .demo-file {
+            max-height: 260px;
+        }
+
+        .demo-preview {
+            min-height: 200px;
+        }
+    }
 }
 
 .hljs-keyword,
@@ -441,6 +526,19 @@ a.docs-nav-heading:hover,
     .docs-pager-link {
         min-width: 0;
         flex: 1;
+    }
+
+    .demo {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+
+        .demo-file {
+            max-height: 260px;
+        }
+
+        .demo-preview {
+            min-height: 200px;
+        }
     }
 }
 

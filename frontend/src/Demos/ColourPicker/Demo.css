@@ -1,0 +1,6 @@
+#demo-accent {
+    width: 64px;
+    height: 64px;
+    border: none;
+    border-radius: var(--t-radius);
+}

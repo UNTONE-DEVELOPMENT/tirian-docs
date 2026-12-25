@@ -83,6 +83,26 @@ It's parsed once, so changes you make to it are still there the next time you as
 
 CSS imported from a page script is loaded with it, and shared code between scripts is split into chunks that are preloaded. A new page script is picked up by `harmony dev` on its own.
 
+### Bundles without index.js
+
+A page that shouldn't load `src/index.js` can have a bundle of its own. Add it to `build.rollupOptions.input` in `vite.config.js`:
+
+```js
+export default tirian({
+    build: {
+        rollupOptions: {
+            input: { "shop-theme": path.resolve("src/ShopTheme/main.js") },
+        },
+    },
+});
+```
+
+```php
+<?= Assets::SiteEntryTags("shop-theme") ?>
+```
+
+It prints the CSS of everything the bundle imports first, so its own CSS wins. Restart `./harmony dev` after changing `vite.config.js`.
+
 ### Views
 
 A page script can also export a `View`, which `tirian.Start()` starts:
@@ -179,6 +199,7 @@ Change the look through the variables in `Css/Vars.css`:
 | `tirian/elements/*` | Custom elements, imported one by one. The [image drag area](UI/ImageDragArea.md), the [markdown editor](UI/TextEditor.md) and the [Unicorn Studio player](UI/UnicornStudio.md) are there. |
 | `tirian/utils` | Small helpers, url params and HTML sanitizing, see [below](#utilities). |
 | `tirian/markdown` | [Markdown](Markdown.md) to clean HTML. |
+| `tirian/user-text` | [What users wrote](../Backend/Plugins/UserText.md#in-the-editor) as HTML, from the server. |
 | `tirian/react` | React [islands](Islands.md). |
 | `tirian/svelte` | Svelte [islands](Islands.md). |
 | `tirian/page-router` | The [page router](../Backend/Plugins/PageRouter.md). |

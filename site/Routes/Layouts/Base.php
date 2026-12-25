@@ -2,18 +2,14 @@
 
 use Tirian\Frontend\Embed;
 use Tirian\Frontend\View;
-
-$title = "Tirian";
-if (Embed::$title !== null && Embed::$title != "Tirian") {
-    $title = Embed::$title . " - Tirian";
-}
+use Tirian\Plugins\PageRouter\PageRouter;
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($title) ?></title>
+    <title><?= e(Embed::Title()) ?></title>
     <link rel="icon" type="image/svg+xml" href="/img/tirian-icon-colour.svg">
     <?php View::EmbedTags(); ?>
     <?php View::Asset(); ?>
@@ -29,13 +25,6 @@ if (Embed::$title !== null && Embed::$title != "Tirian") {
     </a>
     <button class="site-menu-toggle" type="button" aria-label="Menu">Menu</button>
 </div>
-<?= View::$currentContent ?>
-
-<div class="footer">
-    <div>
-        <img src="https://untone.org/public/img/branding/white_textmark.svg">
-        <p>(C) UNTONE 2026</p>
-    </div>
-</div>
+<?php PageRouter::Content(); ?>
 </body>
 </html>

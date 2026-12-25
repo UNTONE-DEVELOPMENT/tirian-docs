@@ -1,0 +1,7 @@
+.demo-part {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    background: var(--t-bg-2);
+    border-radius: var(--t-radius);
+}

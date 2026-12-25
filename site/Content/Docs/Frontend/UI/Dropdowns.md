@@ -11,6 +11,8 @@ order: 3
 </div>
 ```
 
+<div demo="Dropdown"></div>
+
 The button opens the element with the same name. Clicking off it or pressing Escape closes it, and only one is open at a time. Several buttons can open the same dropdown. Use a `<button>`, anything else is made to work with Tab, Enter and Space.
 
 | Attribute | What it does |
@@ -50,6 +52,8 @@ const currency = D2.Dropdown([
 
 currency.value;
 ```
+
+<div demo="SearchableDropdown"></div>
 
 Or put the element in the page and fill it:
 

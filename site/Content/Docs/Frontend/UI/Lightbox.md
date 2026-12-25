@@ -10,6 +10,8 @@ Full screen images with zooming, dragging and pinching, built on [PhotoSwipe](ht
 <img class="lightbox" src="/small.webp" data-lightbox-src="/full.webp" data-lightbox-caption="Taken in May">
 ```
 
+<div demo="Lightbox"></div>
+
 ## Several images
 
 For more than one, open it yourself with the index to start on:

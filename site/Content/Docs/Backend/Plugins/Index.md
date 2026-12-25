@@ -44,6 +44,7 @@ Since `boot.php` is shared by the web and Harmony, enabled plugins are there for
 | [HealthCheck](HealthCheck.md) | `healthcheck` | Says so in Discord when a service, cron, the database or the homepage goes down. |
 | [Roles](Roles.md) | `roles` | Roles for users, and the [permissions](../Permissions.md) that come with them. |
 | [Translations](Translations.md) | `translations` | The site in more than one language, from `.po` files, in PHP and JS. |
+| [UserText](UserText.md) | `usertext` | Markdown, safe HTML and @mentions for text your users write. |
 | [WeblateConnector](WeblateConnector.md) | `weblateconnector` | A translate page next to Weblate, account linking, translator credits and uploading text from the database. |
 
 ## Options
@@ -96,7 +97,7 @@ This is for working on the framework itself, sites don't write plugins. A plugin
 | `AddRoot($registry, $path, $namespace)` | Adds a folder of views, partials, route extensions, migrations, [services](../Services/Index.md) and so on. |
 | `static Instance()` | The enabled instance, throws when the plugin is off. |
 
-A plugin that stores data has a [data controller](../Routing/Api.md#where-the-queries-go) in its own `DataControllers/` folder, added with `AddRoot()`. The queries go in there, with a `ScrubUser` when there are user ids in the table. The plugin's class is for setting things up and for what sites call.
+A plugin that stores data has a [data controller](../Database/DataControllers.md) in its own `DataControllers/` folder, added with `AddRoot()`. The queries go in there, with a `ScrubUser` when there are user ids in the table. The plugin's class is for setting things up and for what sites call.
 
 Start its name with `Tirian`, like `TirianSessions`. A site's data controller with the same name would replace it.
 

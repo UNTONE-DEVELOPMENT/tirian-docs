@@ -1,0 +1,21 @@
+.demo-release {
+    position: relative;
+    width: 100%;
+    min-height: 230px;
+
+    img {
+        width: 170px;
+        border-radius: var(--t-radius);
+    }
+}
+
+.demo-release-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+
+    .otab-button-active {
+        background: var(--brand);
+        border-color: transparent;
+    }
+}

@@ -50,9 +50,9 @@ See [Migrations](../../Backend/Database/Migrations.md) and [Database views](../.
 | --- | --- |
 | `task` | Lists every task. |
 | `task <Name>` | Runs a task. |
-| `cron` | Runs every scheduled task that's due. Meant to run every minute. |
+| `cron` | Runs every scheduled task that's due, once. |
+| `cron:run` | Keeps running `cron` every minute. |
 | `cron:fast` | Keeps running the tasks with a frequency under a minute. |
-| `cron:units` | Prints systemd units that run `cron` every minute, and `cron:fast` if the site needs it. |
 
 See [Tasks and cron](Tasks.md).
 
@@ -62,9 +62,10 @@ See [Tasks and cron](Tasks.md).
 | --- | --- |
 | `service` | Lists every service. |
 | `service <Name>` | Runs one service. |
-| `services:units` | Prints a systemd unit for every service. |
+| `service all` | Runs cron and every service, and restarts the ones that stop. |
+| `services:units` | Prints the systemd unit that runs `service all`. |
 
-See [Services](../../Backend/Services/Index.md).
+See [Running services](../../Backend/Services/Running.md).
 
 ### Roles
 
@@ -88,7 +89,7 @@ These come with the [Roles plugin](../../Backend/Plugins/Roles.md), so they're o
 | --- | --- |
 | `user:scrub <user id> [--yes]` | Removes every mention of a user from the database, only with `DEV=true`. Asks first, unless there's `--yes`. |
 
-See [Scrubbing a user](../../Backend/Routing/Api.md#scrubbing-a-user).
+See [Scrubbing a user](../../Backend/Database/DataControllers.md#scrubbing-a-user).
 
 ### Translations
 

@@ -42,10 +42,10 @@ app/                     your own code, App\ namespace, Tirian never reads it
 site/                    everything Tirian reads, Site\ namespace
   Routes/
     Views/               pages, Index.php is the home page
-    Api/                 POST routes under /api
+    Api/                 routes under /api
     Layouts/             Base.php is the html shell
     Partials/            pieces of pages used in more than one place
-  DataControllers/       api classes
+  DataControllers/       the queries for each table
   RouteExtensions/       your own route block keys
   Content/               folders of markdown pages
   Database/

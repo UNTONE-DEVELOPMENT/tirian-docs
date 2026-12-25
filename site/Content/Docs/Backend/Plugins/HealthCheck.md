@@ -9,7 +9,7 @@ The HealthCheck plugin says so in Discord when a part of the site goes down, and
 $app->Enable(HealthCheck::class);
 ```
 
-It's a [service](../Services/Index.md), so run `./harmony install` after enabling it and set up its unit on the server with `./harmony services:units`.
+It's a [service](../Services/Index.md), so run `./harmony install` after enabling it and [set up its unit](../Services/Running.md#on-a-server) on the server with `./harmony services:units`.
 
 ## Config
 

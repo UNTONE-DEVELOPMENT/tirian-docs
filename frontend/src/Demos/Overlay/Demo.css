@@ -1,0 +1,22 @@
+.overlay > .demo-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 360px;
+
+    img {
+        width: 100%;
+        border-radius: var(--t-radius);
+    }
+}
+
+.overlay.hpos-left {
+    justify-content: flex-start;
+
+    > .demo-panel {
+        width: 320px;
+        height: 100%;
+        border-radius: 0;
+    }
+}
