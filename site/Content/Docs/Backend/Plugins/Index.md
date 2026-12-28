@@ -40,6 +40,7 @@ Since `boot.php` is shared by the web and Harmony, enabled plugins are there for
 | [Mail](Mail.md) | `mail` | Sends mail over SMTP. |
 | [Admin](Admin.md) | `admin` | `/tirian/admin`, with tasks, services and maintenance mode. |
 | [ErrorCollector](ErrorCollector.md) | `errorcollector` | Saves PHP, JavaScript, task and service errors, and posts them in Discord. |
+| [CycloneAnalytics](CycloneAnalytics.md) | `cyclone` | Counts visits to pages and api routes on your own server, with graphs and filters in the admin. |
 | [Page router](PageRouter.md) | `pagerouter` | Links swap the page without reloading, the layout around it stays. |
 | [HealthCheck](HealthCheck.md) | `healthcheck` | Says so in Discord when a service, cron, the database or the homepage goes down. |
 | [Roles](Roles.md) | `roles` | Roles for users, and the [permissions](../Permissions.md) that come with them. |
@@ -59,7 +60,7 @@ Since `boot.php` is shared by the web and Harmony, enabled plugins are there for
 }
 ```
 
-Options passed to `Enable()` win over `tirian.json`. Plugins that need secrets define their own `.env` keys, always starting with the plugin's prefix (`SESSION_`, `OAUTH_`, `DEPLOY_`, `ERRORS_`). They show up in `harmony env:check` like any other key.
+Options passed to `Enable()` win over `tirian.json`. Plugins that need secrets define their own `.env` keys, always starting with the plugin's prefix (`SESSION_`, `OAUTH_`, `DEPLOY_`, `ERRORS_`, `CYCLONE_`). They show up in `harmony env:check` like any other key.
 
 A plugin set up in `tirian.json` but never enabled gets a warning in `env:check`.
 

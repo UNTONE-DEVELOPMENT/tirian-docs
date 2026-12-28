@@ -11,6 +11,7 @@ The Admin plugin adds `/tirian/admin`, where you can see how the site is doing a
 | Tasks | Every [task](../../Guide/Harmony/Tasks.md), when it last ran, its history and output, and a button to run it now. |
 | Services | Every [service](../Services/Index.md), whether it's alive, and a button to restart it. |
 | Errors | With the [ErrorCollector plugin](ErrorCollector.md) on. |
+| Cyclone | With the [CycloneAnalytics plugin](CycloneAnalytics.md) on. |
 
 ## Letting yourself in
 

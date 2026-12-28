@@ -222,6 +222,7 @@ From `tirian/utils`:
 | `new Polling(seconds, callback)` | Runs `callback` right away and then every `seconds`, but not while the tab is hidden. `forceRun()` runs it now, `destroy()` stops it. |
 | `RandomString(length)` | Random letters and numbers. Not for anything secret. |
 | `Timings` | Times your own JS for the [dev menu](../Guide/DebugPanel.md#client-timings). |
+| `groupBy(items, callback)` | `Map.groupBy`, for browsers that don't have it yet. |
 | `removeItemOnce(array, item)`, `removeItemAll(array, item)` | Removes an item from an array in place. |
 | `IsJsonString(text)` | Whether a string parses as JSON. |
 | `timeAgo(date)`, `timeAgoApprox(date)`, `timeAgoLarge(date)` | "3 hours ago", "around 3 hours ago", "4 years 2 months ago". |

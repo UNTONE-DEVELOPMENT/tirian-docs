@@ -83,7 +83,7 @@ The old `success: -1` and `success: -2` still work, as `system_error` and `messa
 | `DoRequest(method, url, data, options)` | A normal request. |
 | `DoRequestWithLoader(method, url, data, loadingText, options)` | The same, with a full screen loader while it runs. |
 | `DoRequestWithFile(method, url, data, options)` | The same as `DoRequest`, but `data` can have `File` and `Blob` values in it. See [files](#files). |
-| `DoRequestCache(method, url, data, ttl, options)` | Cached for `ttl` seconds (5 by default) in IndexedDB, only when `success` is `true`. Identical requests in flight at the same time share one. |
+| `DoRequestCache(method, url, data, ttl, options)` | Cached for `ttl` seconds (5 by default) in IndexedDB, only when `success` is `true`. Identical requests in flight at the same time share one. Expired ones are deleted when a page loads. |
 | `BustCache(method, url, data, options)` | Drops a cached response. |
 | `UploadToSignedUrl(url, file, contentType, onProgress, options)` | Uploads a file with a `PUT` to a presigned bucket url. Fails with the same toasts, `toast` is its only option. |
 

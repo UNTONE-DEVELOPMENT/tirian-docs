@@ -29,9 +29,9 @@ These are the bars from [untone.org](https://untone.org):
 | `fixed` | For a scene that stays in place while the page scrolls. |
 | `lazy` | Loads the scene once it's scrolled near. |
 
-It fires `ready` once the scene is there, or `failed` if it couldn't be added. Removing the element destroys its scene.
+It fires `ready` once the scene is there, or `failed` if it couldn't be added, like in a browser without WebGL2. Removing the element destroys its scene.
 
-For your own element, `Unicorn.AddScene` takes the same options as `UnicornStudio.addScene` and returns the scene. Destroying it is up to you:
+For your own element, `Unicorn.AddScene` takes the same options as `UnicornStudio.addScene` and returns the scene, or throws if it can't be added. Destroying it is up to you:
 
 ```js
 import { Unicorn } from "tirian/elements/unicorn-player.js";

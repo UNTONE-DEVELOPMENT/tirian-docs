@@ -25,6 +25,27 @@ Both return `true` when Discord took it, and never ping anyone. The page waits f
 
 [Services](Services/Tools.md#discord) have their own `Discord`, which keeps to Discord's limits. Use that one for lots of messages.
 
+## After the response
+
+Some work doesn't need to keep the visitor waiting. `App::AfterResponse()` runs it once they have the whole response:
+
+```php
+use Tirian\App;
+
+App::AfterResponse(function () use ($id) {
+    Connection::execOperation("UPDATE Posts SET Views = Views + 1 WHERE ID = ?", "i", [$id]);
+});
+```
+
+It also runs when the request crashed. On the command line it never does, so don't use it in tasks or Harmony commands.
+
+- The PHP worker stays busy until it's done, so keep it short. Longer work belongs in a [task](../Guide/Harmony/Tasks.md) or a [service](Services/Index.md).
+- In dev, with PHP's built in server, it runs before the connection closes.
+- Errors in it are reported like any other, and the visitor never sees them. One failing doesn't stop the next.
+- Anything it prints is thrown away.
+- Headers are already sent, so it's too late for cookies or for starting a session.
+- A transaction the request left open is rolled back first.
+
 ## The rest
 
 | Function | What it does |
